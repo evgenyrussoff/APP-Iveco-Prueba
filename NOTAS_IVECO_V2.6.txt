@@ -1,0 +1,13 @@
+Iveco V2.6 — el service worker descubre solo los archivos de la app
+
+- Ya no existe la lista de archivos (ASSETS) en sw.js. Al instalar una versión nueva, el service worker parte de index.html y descubre solo los archivos que la app usa: scripts, hojas de estilo, iconos, manifiestos (también los de cada idioma), imágenes referenciadas desde los CSS, etc.
+- Si añades un archivo nuevo y lo enlazas desde index.html o un CSS (por ejemplo <script src="nuevo.js">), se descarga y queda disponible sin conexión sin tocar sw.js.
+- Archivos cargados de forma dinámica por el código (nombres construidos en JavaScript) se guardan al usarlos por primera vez.
+- Si falta un archivo imprescindible (enlazado desde HTML o CSS), la instalación se cancela y se conserva la versión actual. Una referencia a un archivo inexistente dentro de un .js no bloquea la instalación.
+
+CÓMO PUBLICAR UNA VERSIÓN NUEVA EN GITHUB
+1. Cambia únicamente APP_VERSION en config.js (por ejemplo "2.7").
+2. Sube todos los archivos de la carpeta.
+Las apps instaladas se actualizan solas en menos de 24 h (o al pulsar Ajustes → Actualizaciones → Buscar actualizaciones).
+
+Versión 2.6, caché PWA iveco-v2.6-cache.
