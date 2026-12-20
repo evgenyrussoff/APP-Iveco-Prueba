@@ -35,7 +35,8 @@
   'Configura el número de WhatsApp en Ajustes → Salario e incentivos':'Configura o número de WhatsApp em Definições → Salário e incentivos',
   'Configuración salarial guardada':'Configuração salarial guardada','Error al abrir Cierre del mes: ':'Erro ao abrir Fecho do mês: ',
   'base':'base','incentivos':'incentivos','Total estimado':'Total estimado','Guardado automático':'Guardado automático','Guardado manual':'Guardado manual','Provisional (mes en curso)':'Provisório (mês em curso)',
-  'Ver informe':'Ver relatório','Periodo cerrado: pendiente de generar el informe y enviarlo por WhatsApp.':'Período fechado: pendente de gerar o relatório e enviá-lo por WhatsApp.','ya cuenta en segundo plano':'já conta em segundo plano','acumulados hasta hoy':'acumulados até hoje','Periodos pendientes':'Períodos pendentes',
+  'Ver informe':'Ver relatório','Ver':'Ver','en curso':'em curso','Estás viendo':'Estás a ver','sigue pendiente de enviar':'continua pendente de enviar','Volver a':'Voltar a','Incentivo añadido a':'Incentivo adicionado a',
+  'Importe sin definir: configúralo en Ajustes → Salario e incentivos':'Valor por definir: configura-o em Definições → Salário e incentivos','Periodo cerrado: pendiente de generar el informe y enviarlo por WhatsApp.':'Período fechado: pendente de gerar o relatório e enviá-lo por WhatsApp.','ya cuenta en segundo plano':'já conta em segundo plano','acumulados hasta hoy':'acumulados até hoje','Periodos pendientes':'Períodos pendentes',
   'Informe guardado en estadísticas (sigue pendiente de enviar por WhatsApp)':'Relatório guardado nas estatísticas (continua pendente de enviar por WhatsApp)','Informe provisional guardado (el mes sigue en curso)':'Relatório provisório guardado (o mês continua em curso)',
   'Informe generado. Revísalo y pulsa de nuevo "WhatsApp" para enviarlo.':'Relatório gerado. Revê-o e carrega de novo em "WhatsApp" para o enviar.','Informe enviado. Ahora se muestra':'Relatório enviado. Agora mostra-se','Informe enviado (el mes sigue en curso)':'Relatório enviado (o mês continua em curso)',
   'Número de WhatsApp no válido. Escribe 9 cifras (España +34) o el prefijo con +':'Número de WhatsApp inválido. Escreve 9 dígitos (Espanha +34) ou o prefixo com +','El informe tiene importes sin rellenar (____ €). ¿Enviar igualmente?':'O relatório tem valores por preencher (____ €). Enviar mesmo assim?',
@@ -74,19 +75,19 @@
  const rateOf=label=>Number(P().moneyRates[label]||0);
  function totals(p){
   const js=allJourneys(p),all=allItems(p),truck=js.reduce((n,j)=>n+Number(j.kmDay||0),0);
-  let dietas=0,advance=0;const byDate={};
+  let dietas=0,advance=0;const byDate={},counts={dn:0,di:0,fs:0};let missingRate=false;
   const add=(d,k,v)=>{if(!d)return;const day=String(d).slice(0,10);(byDate[day]=byDate[day]||{allow:0,adv:0})[k]+=v};
   all.forEach(x=>{
    const name=itemName(x);
-   if(name==='Dieta Nacional'||name==='Dieta Internacional'){const v=Number(x.amount)||rateOf(name);dietas+=v;add(x.date,'allow',v)}
+   if(name==='Dieta Nacional'||name==='Dieta Internacional'){const v=Number(x.amount)||rateOf(name);dietas+=v;add(x.date,'allow',v);if(name==='Dieta Nacional')counts.dn++;else counts.di++;if(!v)missingRate=true}
    if(name===DEDUCT){const v=Number(x.amount||0);advance+=v;add(x.date,'adv',v)}
   });
   // Fin de semana: un único importe por fecha, aunque se haya añadido desde la jornada y a mano.
   const weekendMap=new Map();
   all.filter(x=>itemName(x)==='Fin de semana'&&x.date).forEach(x=>{const prev=weekendMap.get(x.date);const amt=Number(x.amount)||rateOf('Fin de semana');if(prev===undefined||amt>prev)weekendMap.set(x.date,amt)});
-  const weekends=[...weekendMap.keys()].sort(),weekendTotal=[...weekendMap.values()].reduce((a,b)=>a+b,0);weekendMap.forEach((v,d)=>add(d,'allow',v));
+  const weekends=[...weekendMap.keys()].sort(),weekendTotal=[...weekendMap.values()].reduce((a,b)=>a+b,0);weekendMap.forEach((v,d)=>{add(d,'allow',v);if(!v)missingRate=true});counts.fs=weekendMap.size;
   const allowances=dietas+weekendTotal;
-  return {js,all,truck,allowances,advance,weekends,byDate,hasData:js.length>0||all.length>0};
+  return {js,all,truck,allowances,advance,weekends,byDate,counts,missingRate,hasData:js.length>0||all.length>0};
  }
 
  /* ---------- Archivo de cierres (provisional hasta que acaba el mes) ---------- */
@@ -104,7 +105,16 @@
   }
   return out;
  }
- const activePeriod=()=>pendingPeriods()[0]||period();
+ let viewKey='';   // periodo elegido a mano con el botón "Ver mes en curso / Volver al pendiente"
+ function activePeriod(){
+  if(viewKey){
+   const cur=period();if(viewKey===cur.key)return cur;
+   const pend=pendingPeriods().find(x=>x.key===viewKey);if(pend)return pend;
+   viewKey='';
+  }
+  return pendingPeriods()[0]||period();
+ }
+ function refreshClose(){const b=$('payrollReportText');if(b)b.value='';reportKey='';renderSummary();renderDaily();renderManualList()}
  function buildRecord(p,text,source,final){
   const t=totals(p),days=p.end.getDate(),base=baseDaily()*days;
   return {schema:4,periodKey:p.key,label:p.key,start:iso(p.start),end:iso(p.end),savedAt:new Date().toISOString(),source,final,
@@ -157,6 +167,10 @@
 
  /* ---------- Pantalla Cierre del mes ---------- */
  let reportKey='';
+ function allowanceDetail(t){
+  const c=t.counts;if(!(c.dn||c.di||c.fs))return '';
+  return `<small class="pay-detail">${c.dn} ${T('Dieta Nacional')} · ${c.di} ${T('Dieta Internacional')} · ${c.fs} ${T('Fin de semana')}</small>`+(t.missingRate?`<small class="pay-warn">⚠ ${T('Importe sin definir: configúralo en Ajustes → Salario e incentivos')}</small>`:'');
+ }
  function renderSummary(){
   const p=activePeriod(),t=totals(p),days=p.end.getDate(),base=baseDaily();
   const s=$('payrollPeriodTitle'),r=$('payrollPeriodRange'),sum=$('payrollSummary');
@@ -164,15 +178,20 @@
   if(r)r.textContent=`${p.start.toLocaleDateString(LOC())} – ${p.end.toLocaleDateString(LOC())}`;
   const note=$('payrollPendingNote');
   if(note){
-   const pend=pendingPeriods(),isPending=pend.some(x=>x.key===p.key);
-   if(isPending){
-    const cur=period(),rows=dailyRows(cur),acc=rows.length?rows[rows.length-1].acc:0;
+   const pend=pendingPeriods(),cur=period(),isPend=pend.some(x=>x.key===p.key),isCur=p.key===cur.key;
+   if(isPend){
+    const rows=dailyRows(cur),acc=rows.length?rows[rows.length-1].acc:0;
+    note.innerHTML=`<span>⏳ ${T('Periodo cerrado: pendiente de generar el informe y enviarlo por WhatsApp.')} ${monthLabel(cur.key)} ${T('ya cuenta en segundo plano')}: ${fmt(acc)} € ${T('acumulados hasta hoy')}.`+(pend.length>1?` ${T('Periodos pendientes')}: ${pend.length}.`:'')+`</span><button type="button" class="period-change-btn payroll-view-btn" data-view="${cur.key}">${T('Ver')} ${monthLabel(cur.key)} (${T('en curso')})</button>`;
     note.hidden=false;
-    note.textContent=`⏳ ${T('Periodo cerrado: pendiente de generar el informe y enviarlo por WhatsApp.')} ${monthLabel(cur.key)} ${T('ya cuenta en segundo plano')}: ${fmt(acc)} € ${T('acumulados hasta hoy')}.`+(pend.length>1?` ${T('Periodos pendientes')}: ${pend.length}.`:'');
-   }else{note.hidden=true;note.textContent=''}
+   }else if(isCur&&pend.length){
+    note.innerHTML=`<span>ℹ️ ${T('Estás viendo')} ${monthLabel(cur.key)} (${T('en curso')}). ${monthLabel(pend[0].key)} ${T('sigue pendiente de enviar')}.</span><button type="button" class="period-change-btn payroll-view-btn" data-view="">${T('Volver a')} ${monthLabel(pend[0].key)}</button>`;
+    note.hidden=false;
+   }else{note.hidden=true;note.innerHTML=''}
+   const vb=note.querySelector('[data-view]');
+   if(vb)vb.onclick=()=>{viewKey=vb.dataset.view;refreshClose()};
   }
   if(sum)sum.innerHTML=`<div><span>${T('Salario base')} (${days} ${T('días')} × ${fmt(base)} €)</span><strong>${fmt(days*base)} €</strong></div>`+
-   `<div><span>${T('Dieta Nacional + Internacional + fines de semana')}</span><strong>${fmt(t.allowances)} €</strong></div>`+
+   `<div><span>${T('Dieta Nacional + Internacional + fines de semana')}</span><strong>${fmt(t.allowances)} €</strong>${allowanceDetail(t)}</div>`+
    `<div><span>${T('Anticipos')}</span><strong>− ${fmt(t.advance)} €</strong></div>`+
    `<div><span>${T('Estimación salario (base + dietas − anticipos)')}</span><strong>${fmt(days*base+t.allowances-t.advance)} €</strong></div>`+
    `<div><span>${T('Km de camión registrados')}</span><strong>${fmtKm(t.truck)} km</strong></div>`;
@@ -249,7 +268,7 @@
  }
 
  /* ---------- Apertura de pantallas ---------- */
- function open(){renderSummary();renderDaily();renderManualList();const r=$('payrollReportText');if(r)r.value='';reportKey='';show('monthlyCloseScreen')}
+ function open(){viewKey='';renderSummary();renderDaily();renderManualList();const r=$('payrollReportText');if(r)r.value='';reportKey='';show('monthlyCloseScreen')}
  function renderSalaryHistory(){
   const list=$('salaryHistoryList');if(!list)return;
   const sorted=archives().slice().sort((a,b)=>b.periodKey.localeCompare(a.periodKey));
@@ -292,7 +311,8 @@
   if(!date){toast(T('Indica la fecha del incentivo'));return}
   const amount=amountFor(label);if(amount===null)return;
   P().manualItems.push({id:uid('MAN'),label,kind:'payroll',amount,date,source:'manual'});
-  saveState();$('manualPayrollSelect').value='';$('manualPayrollDate').value='';refreshDatePick();renderManualList();renderSummary();renderDaily();refreshDatePick();
+  saveState();$('manualPayrollSelect').value='';$('manualPayrollDate').value='';refreshDatePick();renderManualList();renderSummary();renderDaily();
+  const target=period(new Date(date+'T12:00:00'));if(target.key!==activePeriod().key)toast(`${T('Incentivo añadido a')} ${monthLabel(target.key)}`);refreshDatePick();
  });
  $('generatePayrollReportBtn')?.addEventListener('click',()=>{const p=activePeriod();$('payrollReportText').value=reportText(p);reportKey=p.key;toast(T('Informe generado. Puedes revisar o editar los importes de Carga, Descarga y Festivo.'))});
  $('savePayrollReportBtn')?.addEventListener('click',()=>{
@@ -312,6 +332,7 @@
   const rec=archive(p,text,'manual');
   openWhatsApp(number,text);
   markSent(rec);
+  if(isEnded(rec))viewKey='';
   const next=activePeriod();
   if(next.key!==p.key||isEnded(rec)){box.value='';reportKey=''}
   renderSummary();renderDaily();renderManualList();

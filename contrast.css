@@ -183,3 +183,12 @@ body.light-theme .payroll-pending-note{background:#fff4d9;border-color:#e0b34f;c
 .salary-resend-panel[hidden]{display:none!important}
 .salary-resend-panel textarea{min-height:180px}
 body:not(.light-theme) .consumption-month-row>strong,body:not(.light-theme) .consumption-month-row>span{color:#8fc0ff!important}
+
+/* V2.5: detalle de incentivos y selector de periodo */
+.payroll-summary .pay-detail{display:block;margin-top:5px;font-size:11px;line-height:1.35;color:#b3bbc6}
+.payroll-summary .pay-warn{display:block;margin-top:5px;font-size:11px;line-height:1.35;color:#ffd27a;font-weight:700}
+body.light-theme .payroll-summary .pay-detail{color:#6b747f}
+body.light-theme .payroll-summary .pay-warn{color:#8a5a00}
+.payroll-pending-note{display:flex;flex-direction:column;gap:8px}
+.payroll-pending-note[hidden]{display:none!important}
+.payroll-view-btn{align-self:flex-start;flex:none!important;width:auto!important;padding:8px 12px!important;font-size:12.5px!important}

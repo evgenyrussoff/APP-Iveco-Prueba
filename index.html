@@ -297,6 +297,13 @@
       <button id="themeToggleBtn" class="settings-card settings-navigation theme-toggle" type="button"><span>🌗</span><strong>Apariencia · Modo claro</strong><span class="settings-chevron">›</span></button>
       <button id="nightAutoBtn" class="settings-card settings-navigation theme-toggle" type="button"><span>🌙</span><strong>Modo noche automático (19:30–07:00) · Activado</strong><span class="settings-chevron">›</span></button>
       <button id="openPayrollSettingsBtn" class="settings-card settings-navigation" type="button"><span>💶</span><strong>Salario e incentivos</strong><span class="settings-chevron">›</span></button>
+      <div class="settings-card update-settings">
+        <h2 id="updateTitle">Actualizaciones</h2>
+        <p id="updateVersionLine" class="note"></p>
+        <p id="updateStatusLine" class="note"></p>
+        <button id="updateCheckBtn" type="button" class="secondary-action wide">Buscar actualizaciones</button>
+        <p id="updateNote" class="note"></p>
+      </div>
       <div class="settings-card backup-settings">
         <h2>Copias de seguridad</h2>
         <p>Las copias incluyen el histórico completo de jornadas, repostajes, documentos y Control Tacógrafo.</p>
@@ -371,7 +378,7 @@
 <script src="config.js"></script>
   <script src="i18n.js"></script>
   <script src="app.js"></script><script src="payroll.js"></script>
-  <script src="enhance.js"></script><script>if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");</script>
+  <script src="enhance.js"></script><script src="update.js"></script>
 
 
 </body>

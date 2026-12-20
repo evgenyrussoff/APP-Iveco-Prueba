@@ -1,0 +1,21 @@
+Iveco V2.5 — incentivos en el cierre y actualización automática
+
+1. INCENTIVOS EN CIERRE DEL MES
+Causas de que el cuadro "Dieta Nacional + Internacional + fines de semana" mostrara 0 €:
+- Si los importes de Dieta Nacional / Internacional / Fin de semana no están definidos en Ajustes → Salario e incentivos, los incentivos registrados valen 0 €. Ahora el cuadro muestra el recuento ("1 Dieta Nacional · 0 Dieta Internacional · 1 Fin de semana") y un aviso "Importe sin definir". Al definir los importes, los incentivos ya registrados se valoran con ellos.
+- Con un periodo anterior pendiente de enviar, la pantalla mostraba ese mes y los incentivos registrados en el mes nuevo no se veían (ni en el cuadro ni en la lista manual). Ahora el aviso incluye el botón "Ver <mes en curso>" y, desde el mes en curso, "Volver a <mes pendiente>". Al añadir un incentivo manual con fecha de otro mes, la app indica a qué mes se ha añadido.
+- El cálculo no cambia: base diaria × días del mes + incentivos − anticipos. Un envío del periodo pendiente sigue mostrando después el mes en curso.
+
+2. ACTUALIZACIÓN AUTOMÁTICA
+- La app comprueba como máximo una vez al día (al abrirla, al volver a ella o cada hora si está abierta) si hay una versión nueva en el servidor (lee APP_VERSION de config.js). Tras un fallo reintenta como mínimo cada hora.
+- Si hay versión nueva: crea una copia de seguridad interna, descarga todos los archivos nuevos en una caché aparte y, solo si se han descargado todos, activa la versión nueva. Si algo falla se conserva la versión actual.
+- La recarga se hace cuando el usuario está en la pantalla de inicio (para no perder un formulario a medias) o al abrir la app la próxima vez. Los datos (localStorage e IndexedDB) no se tocan; no hay que desinstalar ni limpiar datos.
+- Ajustes → Actualizaciones: versión instalada, última comprobación y botón "Buscar actualizaciones".
+
+CÓMO PUBLICAR UNA VERSIÓN NUEVA EN GITHUB
+1. Cambia únicamente APP_VERSION en config.js (por ejemplo "2.6"). El service worker usa ese número para crear la caché nueva.
+2. Sube todos los archivos de la carpeta al repositorio (si añades un archivo nuevo a la app, añádelo también a la lista ASSETS de sw.js).
+3. Las apps instaladas se actualizarán solas en menos de 24 h (o al pulsar "Buscar actualizaciones").
+Nota: la primera vez hay que instalar V2.5 con el procedimiento manual; las siguientes versiones ya se actualizan solas.
+
+Versión 2.5, caché PWA iveco-v2.5-cache.
