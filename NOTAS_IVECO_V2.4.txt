@@ -1,0 +1,18 @@
+Iveco V2.4 — cierre mensual, reenvío por WhatsApp y número +34
+
+1. CIERRE DEL MES: PERIODO PENDIENTE
+- Al terminar el periodo de facturación (1 al 30/31) se sigue mostrando ese mes en "Cierre del mes" hasta que el usuario pulse "Generar informe" y "WhatsApp" (enviar). Ya no hay cambio automático a los 3 días.
+- Mientras tanto, el mes nuevo se cuenta en segundo plano: un aviso indica su salario acumulado hasta hoy y, al enviar, pasa a mostrarse el mes en curso.
+- Para enviar hay que generar antes el informe (así se pueden rellenar importes de Carga/Descarga/Festivo). Si el informe aún tiene "____ €", la app pide confirmación.
+- "Guardar" guarda en estadísticas pero no da el mes por enviado. Un envío a mitad de mes no cierra el mes: tras acabar sigue pendiente hasta enviarlo.
+- Si hay varios meses pendientes se muestran de más antiguo a más reciente (hasta 3 meses atrás).
+- Se elimina el guardado automático a los 3 días. Los cierres de versiones anteriores se consideran ya cerrados.
+
+2. ESTADÍSTICA DEL SALARIO: REENVIAR
+- Solo el último informe tiene "Reenviar por WhatsApp": abre el texto para editarlo y enviarlo. Se guarda la versión editada y la fecha de envío. Estado visible: "Enviado por WhatsApp · fecha".
+
+3. NÚMERO DE WHATSAPP (Ajustes → Salario e incentivos)
+- Por defecto es España (+34): con 9 cifras se usa +34; también se aceptan 34…, 0034… y otros países con +prefijo (p. ej. +351…). Se guarda formateado (+34 600 111 222). Un número inválido se rechaza con aviso.
+- El nombre y el número ahora solo se pueden editar tras pulsar "Modificar", como el resto de campos.
+
+Versión 2.4, caché PWA iveco-v2.4-cache.

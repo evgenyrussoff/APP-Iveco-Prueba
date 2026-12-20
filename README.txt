@@ -1,4 +1,6 @@
-APP CONDUCTOR NORIEGA V5.6.5\n=============================\n\nConsulta NOTAS_V5.6.5.txt para los cambios de esta versión.\n\nAPP CONDUCTOR NORIEGA V5.6.0
+IVECO V2.1 — Actualización de salario e incentivos
+
+IVECO V5.6.5\n=============================\n\nConsulta NOTAS_V5.6.5.txt para los cambios de esta versión.\n\nIVECO V5.6.0
 =============================
 
 Rediseño visual Premium. Consulta NOTAS_V5.6.0.txt para el detalle de cambios y advertencias.
@@ -15,7 +17,7 @@ CAMBIOS V5.4.8
 - En el diálogo de primera matrícula/cambio de matrícula se elimina «Último retorno a España / base» y se añade el tipo del último descanso semanal: 45 h o más, o descanso reducido de 24 h o más. La selección ayuda a actualizar el contador de descansos reducidos consecutivos cuando se introduce una fecha de descanso.
 - En Caducidades, el botón de la lista es «+ Añadir» y abre el formulario. Dentro del formulario, el botón de acción se llama «Guardar».
 - Ajustado el ancho del campo «Fecha del repostaje» para que coincida con los demás campos y no llegue al borde de la pantalla.
-- Optimizado camion.jpg de 1.204.555 bytes a aproximadamente 366.676 bytes, conservando el nombre del archivo y ajustando la imagen a 1280 × 1707 píxeles.
+- Optimizado camion_iveco.jpg de 1.204.555 bytes a aproximadamente 366.676 bytes, conservando el nombre del archivo y ajustando la imagen a 1280 × 1707 píxeles.
 - Corregido el Calendario semanal: las jornadas cerradas que cruzan medianoche se asignan al día en el que transcurre la mayor parte de su duración. El tiempo mostrado es el total de la jornada y no un reparto diario exacto. Los cálculos del Control Tacógrafo permanecen intactos.
 - Renovada la caché del service worker para que el dispositivo descargue los archivos de V5.4.8.
 
@@ -171,7 +173,7 @@ CAMBIOS V5.5.0
 CAMBIOS V5.5.1 — COPIAS DE SEGURIDAD LOCALES
 -------------------------------------------
 - Copia semanal automática en IndexedDB: se ejecuta en el primer arranque posterior al lunes a las 00:01. Incluye todo el histórico y conserva las 4 más recientes.
-- Nombre de archivo: Copia de seguridad Iveco V2.0 (DD.MM.AAAA).json.
+- Nombre de archivo: Copia de seguridad Iveco V2.1 (DD.MM.AAAA).json.
 - Ajustes permite crear e importar copias internas y exportar/importar archivos JSON desde cualquier carpeta del dispositivo.
 - La versión aparece junto al título de la pantalla principal.
 

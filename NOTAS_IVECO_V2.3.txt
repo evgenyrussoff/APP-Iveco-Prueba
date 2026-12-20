@@ -1,0 +1,21 @@
+Iveco V2.3 — correcciones sobre V2.2
+
+1. RECUPERACIONES (compensación de descansos semanales reducidos)
+- Duplicados: si registrabas un descanso semanal a mano y la app detectaba el mismo descanso entre jornadas, se sumaban las dos compensaciones. Ahora se reconoce como el mismo descanso (solapan al menos la mitad) y prevalece el manual.
+- Jornadas editadas o borradas: el descanso automático antiguo se quedaba guardado y sumaba compensación junto al nuevo. Ahora los descansos automáticos se recalculan a partir de las jornadas actuales.
+- Descansos de menos de 24 h ya no cuentan como descanso semanal (antes un descanso manual de 10 h generaba 35 h de compensación). El formulario lo rechaza con aviso.
+- El tipo (reducido/normal) del descanso manual se decide por su duración real (menos de 45 h = reducido), no por la casilla.
+- Se mantienen las reglas: reducido = 45 h menos lo descansado; se salda con el exceso sobre 45 h de un descanso semanal posterior, en un solo bloque; plazo hasta el final de la 3.ª semana siguiente.
+
+2. HISTORIAL DE JORNADAS
+- En el detalle de una jornada hay un botón "Modificar" arriba a la derecha. Hasta pulsarlo, todo está en solo lectura (incluidas las notas).
+- Al pulsarlo se pueden editar: fecha y hora de inicio y fin, km inicial y final, lugares, horas conducidas y notas. "Cancelar" descarta los cambios.
+- Al guardar se recalculan km del día, duración, pausas, descansos semanales y tacógrafo.
+
+3. CIERRE DEL MES
+- Periodo salarial: nuevo "Salario acumulado por día": para cada día del periodo, jornada registrada, incentivos y salario acumulado (base diaria × días + incentivos − anticipos). Cabecera con el acumulado hasta hoy. Se recalcula al abrir la pantalla tras cada jornada o incentivo.
+- El campo de fecha de "Añadir incentivo" muestra "Elegir fecha" (en portugués "Escolher data") y, al elegirla, la fecha.
+
+OTROS
+- Botones "Volver al historial" y "Generar Informe" ya no los pisa el traductor; contraste del enlace de Google Maps en modo oscuro.
+- Versión 2.3, caché PWA iveco-v2.3-cache.

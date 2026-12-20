@@ -1,6 +1,6 @@
 const DB_KEY="truckWorkLog.v1";
 const $=id=>document.getElementById(id);
-const DEFAULT_STATE={truckPlate:"",journeys:[],fuels:[],documents:[],resetStatsAt:"",resetHistoryAt:"",statsPeriodStartDay:26,tach:{weeklyDriveMin:0,weeklyDriveWeekKey:"",biweeklyDriveMin:0,biweeklyBaseAt:"",reducedDailyUsed:0,reducedDailyBaseAt:"",tenHourUsed:0,tenHourWeekKey:"",pendingCompMin:0,consecutiveReducedWeekly:0,lastWeeklyRestEnd:"",lastWeeklyRestType:"45",lastReturnDate:"",weeklyRests:[],baselineAt:"",initialSetupDone:false,calcVersion:"",lastRecalculatedAt:"",weeklyCalc:{},crossWeekBaselineAt:"",manualTachBaselineAt:""}};
+const DEFAULT_STATE={truckPlate:"",journeys:[],fuels:[],documents:[],resetStatsAt:"",resetHistoryAt:"",statsPeriodStartDay:1,statsPeriodV22:false,tach:{weeklyDriveMin:0,weeklyDriveWeekKey:"",biweeklyDriveMin:0,biweeklyBaseAt:"",reducedDailyUsed:0,reducedDailyBaseAt:"",tenHourUsed:0,tenHourWeekKey:"",pendingCompMin:0,consecutiveReducedWeekly:0,lastWeeklyRestEnd:"",lastWeeklyRestType:"45",lastReturnDate:"",weeklyRests:[],baselineAt:"",initialSetupDone:false,calcVersion:"",lastRecalculatedAt:"",weeklyCalc:{},crossWeekBaselineAt:"",manualTachBaselineAt:""}};
 const state=loadState();if(state.lang&&!(["es","pt"].includes(state.lang)))state.lang="es";
 // Exposición de solo lectura para los indicadores visuales de la PWA.
 window.getNoriegaJourneyVisualData=()=>{
@@ -12,7 +12,7 @@ window.getNoriegaJourneyVisualData=()=>{
   const limitMin=restMin===null?780:(restMin>=540&&restMin<660?900:780);
   return {startDate:open.startDate,restMin,limitMin};
 };
-function loadState(){try{const raw=JSON.parse(localStorage.getItem(DB_KEY)||"{}");const merged=Object.assign({},DEFAULT_STATE,raw,{tach:Object.assign({},DEFAULT_STATE.tach,raw.tach||{})});if(merged.truckPlate&&raw.tach&&raw.tach.baselineAt&&!Object.prototype.hasOwnProperty.call(raw.tach,"initialSetupDone"))merged.tach.initialSetupDone=true;return merged}catch(e){return JSON.parse(JSON.stringify(DEFAULT_STATE))}}
+function loadState(){try{const raw=JSON.parse(localStorage.getItem(DB_KEY)||"{}");const merged=Object.assign({},DEFAULT_STATE,raw,{tach:Object.assign({},DEFAULT_STATE.tach,raw.tach||{})});if(!raw.statsPeriodV22){const d=Number(raw.statsPeriodStartDay);merged.statsPeriodStartDay=(!d||d===26)?1:d;merged.statsPeriodV22=true}if(merged.truckPlate&&raw.tach&&raw.tach.baselineAt&&!Object.prototype.hasOwnProperty.call(raw.tach,"initialSetupDone"))merged.tach.initialSetupDone=true;return merged}catch(e){return JSON.parse(JSON.stringify(DEFAULT_STATE))}}
 function saveState(){localStorage.setItem(DB_KEY,JSON.stringify(state));updateUI()}
 function uid(prefix){return prefix+"_"+Date.now()+"_"+Math.random().toString(36).slice(2,8)}
 function localDateString(d=new Date()){const z=n=>String(n).padStart(2,"0");return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`}
@@ -31,7 +31,7 @@ document.querySelectorAll("[data-back]").forEach(b=>b.addEventListener("click",b
 const NIGHT_FROM=19.5*60,NIGHT_TO=7*60;
 function isNightNow(){const d=new Date(),m=d.getHours()*60+d.getMinutes();return m>=NIGHT_FROM||m<NIGHT_TO}
 const autoNightOn=()=>localStorage.getItem("noriegaAutoNight_v1")!=="off";
-function applyThemePreference(){const night=autoNightOn()&&isNightNow(),light=!night&&localStorage.getItem("noriegaTheme_v1")==="light";document.body.classList.toggle("light-theme",light);document.body.classList.toggle("night-soft",night);const b=$("themeToggleBtn");if(b){b.querySelector("strong").textContent=light?"Apariencia · Modo oscuro":"Apariencia · Modo claro";b.querySelector("span").textContent=light?"🌙":"🌗"}const n=$("nightAutoBtn");if(n)n.querySelector("strong").textContent=autoNightOn()?"Modo noche automático (19:30–07:00) · Activado":"Modo noche automático · Desactivado";const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=light?"#f0f6f2":"#071b15"}
+function applyThemePreference(){const night=autoNightOn()&&isNightNow(),light=!night&&localStorage.getItem("noriegaTheme_v1")==="light";document.body.classList.toggle("light-theme",light);document.body.classList.toggle("night-soft",night);const b=$("themeToggleBtn");if(b){b.querySelector("strong").textContent=light?"Apariencia · Modo oscuro":"Apariencia · Modo claro";b.querySelector("span").textContent=light?"🌙":"🌗"}const n=$("nightAutoBtn");if(n)n.querySelector("strong").textContent=autoNightOn()?"Modo noche automático (19:30–07:00) · Activado":"Modo noche automático · Desactivado";const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=light?"#f0f3f6":"#070e1b"}
 applyThemePreference();setInterval(applyThemePreference,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)applyThemePreference()});
 $("themeToggleBtn")?.addEventListener("click",()=>{if(autoNightOn()&&isNightNow()&&!document.body.classList.contains("light-theme")){toast("Modo noche automático activo (19:30–07:00). Desactívalo para usar el modo claro.");return}localStorage.setItem("noriegaTheme_v1",document.body.classList.contains("light-theme")?"dark":"light");applyThemePreference();toast(document.body.classList.contains("light-theme")?"Modo claro activado":"Modo oscuro activado")});
 $("nightAutoBtn")?.addEventListener("click",()=>{localStorage.setItem("noriegaAutoNight_v1",autoNightOn()?"off":"on");applyThemePreference();toast(autoNightOn()?"Modo noche automático activado":"Modo noche automático desactivado")});
@@ -46,7 +46,7 @@ document.querySelectorAll("[data-gps]").forEach(b=>b.addEventListener("click",()
 function gpsParts(s){if(!s)return {lat:"",lng:"",maps:""};const p=s.split(",").map(x=>x.trim());return {lat:p[0]||"",lng:p[1]||"",maps:p.length>1?`https://www.google.com/maps?q=${p[0]},${p[1]}`:""}}
 function weekStart(d){const x=new Date(d);x.setHours(0,0,0,0);const day=x.getDay()||7;x.setDate(x.getDate()-day+1);return x}
 function yearKm(){const y=new Date().getFullYear();return completedJourneys().filter(j=>new Date(j.endDate||j.startDate).getFullYear()===y).reduce((s,j)=>s+(j.kmDay||0),0)}
-function monthPeriod(d=new Date()){const dayStart=Math.min(31,Math.max(1,Number(state.statsPeriodStartDay)||26));let y=d.getFullYear(),m=d.getMonth(),day=d.getDate();let start=new Date(y,m,dayStart);if(day<dayStart)start=new Date(y,m-1,dayStart);const endDay=dayStart-1;let end;if(endDay===0){end=new Date(start.getFullYear(),start.getMonth(),0,23,59,59)}else{end=new Date(start.getFullYear(),start.getMonth()+1,endDay,23,59,59);if(end.getMonth()!==((start.getMonth()+1)%12)){end=new Date(start.getFullYear(),start.getMonth()+2,0,23,59,59)}}return {start,end}}
+function monthPeriod(d=new Date()){const dayStart=Math.min(31,Math.max(1,Number(state.statsPeriodStartDay)||1));let y=d.getFullYear(),m=d.getMonth(),day=d.getDate();let start=new Date(y,m,dayStart);if(day<dayStart)start=new Date(y,m-1,dayStart);const endDay=dayStart-1;let end;if(endDay===0){end=new Date(start.getFullYear(),start.getMonth()+1,0,23,59,59)}else{end=new Date(start.getFullYear(),start.getMonth()+1,endDay,23,59,59);if(end.getMonth()!==((start.getMonth()+1)%12)){end=new Date(start.getFullYear(),start.getMonth()+2,0,23,59,59)}}return {start,end}}
 function resetBoundary(area){const key=area==="history"?"resetHistoryAt":"resetStatsAt";return state[key]?new Date(state[key]):null}
 function visibleJourneys(area="stats"){const cut=resetBoundary(area);return state.journeys.filter(j=>{if(!cut)return true;const d=new Date(j.endDate||j.startDate);return !isNaN(d)&&d>=cut})}
 function visibleFuels(){const cut=resetBoundary("stats");return state.fuels.filter(f=>{if(!cut)return true;const d=new Date(`${f.dateOnly||localDateString(new Date(f.date))}T12:00:00`);return !isNaN(d)&&d>=cut})}
@@ -132,10 +132,10 @@ function syncJourneyPauses(){
 }
 $("fuelBtn").addEventListener("click",()=>{$("fuelForm").reset();$("fuelDate").value=localDateString(new Date());$("fuelSave").disabled=false;show("fuelScreen")});
 $("statsBtn").addEventListener("click",()=>{renderStats();show("statsScreen")});
-function initPeriodEditor(){const sel=$("periodStartDay");for(let i=1;i<=31;i++)sel.insertAdjacentHTML("beforeend",`<option value="${i}">${i}</option>`);sel.value=String(state.statsPeriodStartDay||26);}
-$("changePeriodBtn").addEventListener("click",()=>{$("periodStartDay").value=String(state.statsPeriodStartDay||26);$("periodEditor").classList.toggle("hidden")});
+function initPeriodEditor(){const sel=$("periodStartDay");for(let i=1;i<=31;i++)sel.insertAdjacentHTML("beforeend",`<option value="${i}">${i}</option>`);sel.value=String(state.statsPeriodStartDay||1);}
+$("changePeriodBtn").addEventListener("click",()=>{$("periodStartDay").value=String(state.statsPeriodStartDay||1);$("periodEditor").classList.toggle("hidden")});
 $("cancelPeriodBtn").addEventListener("click",()=>$("periodEditor").classList.add("hidden"));
-$("savePeriodBtn").addEventListener("click",()=>{state.statsPeriodStartDay=Math.min(31,Math.max(1,Number($("periodStartDay").value)||26));saveState();renderStats();$("periodEditor").classList.add("hidden");toast(I18N.t("periodSaved"))});
+$("savePeriodBtn").addEventListener("click",()=>{state.statsPeriodStartDay=Math.min(31,Math.max(1,Number($("periodStartDay").value)||1));saveState();renderStats();$("periodEditor").classList.add("hidden");toast(I18N.t("periodSaved"))});
 $("historyBtn").addEventListener("click",()=>{syncJourneyPauses();renderHistory();show("historyScreen")});
 $("settingsBtn").addEventListener("click",()=>{const sel=$("languageSelect");if(sel)sel.value=I18N.lang;show("settingsScreen")});
 $("languageSelect").value=I18N.lang;
@@ -238,7 +238,7 @@ function renderConsumptionHistory(){
       const its=intervals.filter(x=>x.year===yy&&x.month===mm&&x.withinMonth);
       const km=its.reduce((sum,x)=>sum+x.km,0),litres=its.reduce((sum,x)=>sum+x.litres,0);
       const value=km>0?`${(litres/km*100).toFixed(2)} L/100 km`:"Datos insuficientes";
-      return `<div class="consumption-month-row"><strong>${new Date(yy,mm-1,1).toLocaleDateString(I18N.lang,{month:"long",year:"numeric"})}</strong><span>${value}</span><small>${km>0?`${km.toLocaleString(I18N.lang)} km · ${litres.toFixed(1)} L`:`Se necesitan dos repostajes con depósito lleno dentro del mismo mes para calcularlo.`}</small></div>`;
+      return `<div class="consumption-month-row"><strong>${(t=>t.charAt(0).toUpperCase()+t.slice(1))(new Date(yy,mm-1,1).toLocaleDateString(I18N.lang,{month:"long",year:"numeric"}))}</strong><span>${value}</span><small>${km>0?`${km.toLocaleString(I18N.lang)} km · ${litres.toFixed(1)} L`:`Se necesitan dos repostajes con depósito lleno dentro del mismo mes para calcularlo.`}</small></div>`;
     }).join("");
     const annual=intervals.filter(x=>x.year===Number(y)&&x.withinYear),yearKm=annual.reduce((sum,x)=>sum+x.km,0),yearLitres=annual.reduce((sum,x)=>sum+x.litres,0);
     const yearValue=yearKm>0?`${(yearLitres/yearKm*100).toFixed(2)} L/100 km`:"Datos insuficientes";
@@ -310,8 +310,49 @@ function renderHistory(){
   document.querySelectorAll("[data-journey]").forEach(b=>b.addEventListener("click",()=>openJourneyDetail(b.dataset.journey)));
   document.querySelectorAll(".history-month,.history-year").forEach(d=>d.addEventListener("toggle",()=>{const s=d.querySelector("summary span");if(s)s.textContent=s.textContent.replace(/^[▼▶]/,d.open?"▼":"▶")}));
 }
-function openJourneyDetail(id,source="history"){window.__journeyDetailSource=source;syncJourneyPauses();const j=state.journeys.find(x=>x.id===id);if(!j){toast(I18N.t("notFound"));return}$("detailJourneyId").value=id;$("detailStart").textContent=formatDate(j.startDate);$("detailStartKm").textContent=`${Number(j.startKm||0).toLocaleString(I18N.lang)} ${I18N.t("kmUnit")}`;$("detailStartPlace").textContent=j.startPlace||"—";$("detailStartMap").href=j.startMaps||((j.startLat&&j.startLng)?`https://www.google.com/maps?q=${j.startLat},${j.startLng}`:"#");$("detailStartMap").classList.toggle("disabled-link",!j.startMaps&&!j.startLat);$("detailEnd").textContent=j.endDate?formatDate(j.endDate):"—";$("detailEndKm").textContent=j.endKm!=null?`${Number(j.endKm).toLocaleString(I18N.lang)} ${I18N.t("kmUnit")}`:"—";$("detailEndPlace").textContent=j.endPlace||"—";$("detailEndMap").href=j.endMaps||((j.endLat&&j.endLng)?`https://www.google.com/maps?q=${j.endLat},${j.endLng}`:"#");$("detailEndMap").classList.toggle("disabled-link",!j.endMaps&&!j.endLat);$("detailKm").textContent=j.kmDay!=null?`${Number(j.kmDay).toLocaleString(I18N.lang)} ${I18N.t("kmUnit")}`:"—";$("detailDrive").textContent=j.driveMin!=null?minsToText(j.driveMin):"—";$("detailDuration").textContent=j.availabilityMin!=null?minsToLong(j.availabilityMin):"—";$("detailPause").textContent=j.pauseRealizedMin!=null?`${minsToLong(j.pauseRealizedMin)} (${(j.pauseRealizedMin/60/24).toFixed(1)} ${I18N.t("daysUnit")})`:"—";$("journeyNote").value=j.note||"";show("journeyDetailScreen")}
-$("consumptionHistoryBack").addEventListener("click",()=>show("statsScreen"));$("journeyDetailBack").addEventListener("click",backHistory);$("journeyDetailBackBottom").addEventListener("click",backHistory);$("journeyDetailForm").addEventListener("submit",e=>{e.preventDefault();const j=state.journeys.find(x=>x.id===$("detailJourneyId").value);if(!j)return;j.note=$("journeyNote").value.trim();saveState();toast(I18N.t("notesSaved"));backHistory()});
+function openJourneyDetail(id,source="history"){window.__journeyDetailSource=source;syncJourneyPauses();const j=state.journeys.find(x=>x.id===id);if(!j){toast(I18N.t("notFound"));return}$("detailJourneyId").value=id;$("detailStart").textContent=formatDate(j.startDate);$("detailStartKm").textContent=`${Number(j.startKm||0).toLocaleString(I18N.lang)} ${I18N.t("kmUnit")}`;$("detailStartPlace").textContent=j.startPlace||"—";$("detailStartMap").href=j.startMaps||((j.startLat&&j.startLng)?`https://www.google.com/maps?q=${j.startLat},${j.startLng}`:"#");$("detailStartMap").classList.toggle("disabled-link",!j.startMaps&&!j.startLat);$("detailEnd").textContent=j.endDate?formatDate(j.endDate):"—";$("detailEndKm").textContent=j.endKm!=null?`${Number(j.endKm).toLocaleString(I18N.lang)} ${I18N.t("kmUnit")}`:"—";$("detailEndPlace").textContent=j.endPlace||"—";$("detailEndMap").href=j.endMaps||((j.endLat&&j.endLng)?`https://www.google.com/maps?q=${j.endLat},${j.endLng}`:"#");$("detailEndMap").classList.toggle("disabled-link",!j.endMaps&&!j.endLat);$("detailKm").textContent=j.kmDay!=null?`${Number(j.kmDay).toLocaleString(I18N.lang)} ${I18N.t("kmUnit")}`:"—";$("detailDrive").textContent=j.driveMin!=null?minsToText(j.driveMin):"—";$("detailDuration").textContent=j.availabilityMin!=null?minsToLong(j.availabilityMin):"—";$("detailPause").textContent=j.pauseRealizedMin!=null?`${minsToLong(j.pauseRealizedMin)} (${(j.pauseRealizedMin/60/24).toFixed(1)} ${I18N.t("daysUnit")})`:"—";$("journeyNote").value=j.note||"";setJourneyDetailEdit(false,j);show("journeyDetailScreen")}
+$("consumptionHistoryBack").addEventListener("click",()=>show("statsScreen"));$("journeyDetailBack").addEventListener("click",backHistory);$("journeyDetailBackBottom").addEventListener("click",backHistory);$("journeyDetailForm").addEventListener("submit",e=>{e.preventDefault();saveJourneyDetail()});
+$("detailEditBtn").addEventListener("click",()=>setJourneyDetailEdit(!$("journeyDetailForm").classList.contains("detail-editing")));
+function toLocalInput(v){if(!v)return"";const m=String(v).match(/^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})(?::\d{2}(?:\.\d+)?)?$/);if(m)return m[1]+"T"+m[2];const d=new Date(v);if(isNaN(d))return"";const z=n=>String(n).padStart(2,"0");return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}`}
+function setJourneyDetailEdit(on,j){
+  j=j||state.journeys.find(x=>x.id===$("detailJourneyId").value);
+  const form=$("journeyDetailForm"),hs=$("detailEditDriveH"),ms=$("detailEditDriveM");
+  if(!hs.options.length){for(let i=0;i<=24;i++)hs.insertAdjacentHTML("beforeend",`<option value="${i}">${i} h</option>`);for(let i=0;i<60;i++)ms.insertAdjacentHTML("beforeend",`<option value="${i}">${String(i).padStart(2,"0")} min</option>`)}
+  form.classList.toggle("detail-editing",!!on);$("journeyNote").readOnly=!on;$("detailSaveBtn").hidden=!on;
+  $("detailEditBtn").textContent=on?DT("✖ Cancelar","✖ Cancelar"):DT("✏️ Modificar","✏️ Modificar");
+  $("detailSaveBtn").textContent=DT("Guardar cambios","Guardar alterações");
+  $("journeyDetailBackBottom").textContent=DT("Volver al historial","Voltar ao histórico");
+  if(!j)return;
+  const closed=j.status==="CLOSED";
+  document.querySelectorAll("#journeyDetailForm .detail-end-field").forEach(el=>el.classList.toggle("detail-off",!closed));
+  if(on){
+    $("detailEditStart").value=toLocalInput(j.startDate);$("detailEditStartKm").value=j.startKm??"";$("detailEditStartPlace").value=j.startPlace||"";
+    $("detailEditEnd").value=toLocalInput(j.endDate);$("detailEditEndKm").value=j.endKm??"";$("detailEditEndPlace").value=j.endPlace||"";
+    const d=Number(j.driveMin)||0;hs.value=String(Math.min(24,Math.floor(d/60)));ms.value=String(d%60);
+  }else{$("journeyNote").value=j.note||""}
+}
+function saveJourneyDetail(){
+  const form=$("journeyDetailForm");if(!form.classList.contains("detail-editing"))return;
+  const j=state.journeys.find(x=>x.id===$("detailJourneyId").value);if(!j)return;
+  const startDate=$("detailEditStart").value,startKmRaw=$("detailEditStartKm").value,startKm=Number(startKmRaw),startPlace=$("detailEditStartPlace").value.trim();
+  if(!startDate||startKmRaw===""||!Number.isFinite(startKm)||startKm<0){toast(DT("Revisa la fecha y los km iniciales.","Verifique a data e os km iniciais."));return}
+  if(!startPlace){toast(DT("Indica el lugar de inicio.","Indique o local de início."));return}
+  const patch={startDate,startKm,startPlace,note:$("journeyNote").value.trim(),updatedAt:new Date().toISOString()};
+  if(j.status==="CLOSED"){
+    const endDate=$("detailEditEnd").value,endKmRaw=$("detailEditEndKm").value,endKm=Number(endKmRaw);
+    if(!endDate||new Date(endDate)<=new Date(startDate)||endKmRaw===""||!Number.isFinite(endKm)){toast(I18N.t("reviewEnd"));return}
+    if(endKm<startKm){toast(I18N.t("endKmInvalid"));return}
+    const availability=Math.max(0,Math.round((new Date(endDate)-new Date(startDate))/60000)),driveMin=Number($("detailEditDriveH").value)*60+Number($("detailEditDriveM").value),km=endKm-startKm;
+    if(driveMin>availability){toast(DT("Las horas conducidas no pueden superar la duración de la jornada.","As horas conduzidas não podem exceder a duração da jornada."));return}
+    Object.assign(patch,{endDate,endKm,endPlace:$("detailEditEndPlace").value.trim(),driveMin,availabilityMin:availability,kmDay:km,avgSpeed:driveMin?km/(driveMin/60):0});
+    if(availability>780){patch.reducedDailyAutoCounted=true;patch.reducedDailyAutoCountedAt=j.reducedDailyAutoCountedAt||new Date().toISOString()}
+    else if(j.reducedDailyAutoCounted){patch.reducedDailyAutoCounted=false;patch.reducedDailyAutoCountedAt=""}
+  }
+  Object.assign(j,patch);
+  syncJourneyPauses();syncWeeklyRestsFromJourneys();recalculateTachograph(true);saveState();
+  toast(DT("Jornada actualizada.","Jornada atualizada."));
+  openJourneyDetail(j.id,window.__journeyDetailSource||"history");
+}
 
 function fuelDateForDisplay(f){return f.dateOnly||localDateString(new Date(f.date))}
 function renderFuelHistory(){const fuels=visibleFuels().slice().sort((a,b)=>new Date(b.date)-new Date(a.date));$("fuelHistoryList").innerHTML=fuels.map(f=>`<div class="fuel-history-row"><strong>${new Date(`${fuelDateForDisplay(f)}T12:00:00`).toLocaleDateString(I18N.lang)}</strong><span>${escapeDocHtml(f.place||"")}</span><span>${Number(f.km).toLocaleString(I18N.lang)} km</span><span>${Number(f.liters).toLocaleString(I18N.lang)} L</span><span>${f.full?"✓ "+I18N.t("fuelFull"):""}</span></div>`).join("")||`<div class="settings-card">${I18N.t("noFuels")}</div>`}
@@ -371,13 +412,23 @@ function recalculateTachograph(persist=true){
 function resetTachWeeklyCountersIfNeeded(){const key=weekKey(new Date()),t=ensureTachMeta();if(t.weeklyDriveWeekKey!==key||t.tenHourWeekKey!==key){recalculateTachograph(true);return ensureTachMeta()}return t}
 function tenHourFromApp(start,end,afterDate=null){return completedJourneys().filter(j=>{const d=journeyDateForWeek(j),drive=Number(j.driveMin)||0;return d>=start&&d<end&&(!afterDate||d>afterDate)&&drive>540}).length}
 function findPreviousClosedJourney(startDate){return state.journeys.filter(j=>j.status==="CLOSED"&&j.endDate&&new Date(j.endDate)<=startDate).sort((a,b)=>new Date(b.endDate)-new Date(a.endDate))[0]||null}
+function DT(es,pt){return I18N.lang==="pt"?pt:es}
+// Dos registros son el mismo descanso si se solapan al menos la mitad del más corto (evita duplicar la compensación manual + automática).
+function sameWeeklyRest(a,b){const as=new Date(a.start),ae=new Date(a.end),bs=new Date(b.start),be=new Date(b.end);const ov=Math.min(ae,be)-Math.max(as,bs),shorter=Math.min(ae-as,be-bs);return shorter>0&&ov>0&&ov/shorter>=0.5}
+function removeDuplicateWeeklyRests(){const t=ensureTachMeta();const list=(t.weeklyRests||[]).slice().sort((a,b)=>new Date(a.start)-new Date(b.start));const keep=[];list.forEach(r=>{const i=keep.findIndex(k=>sameWeeklyRest(k,r));if(i<0){keep.push(r);return}if(keep[i].source==="auto"&&r.source!=="auto")keep[i]=r});if(keep.length!==list.length)t.weeklyRests=keep}
+// Huecos de al menos 24 h entre jornadas = descansos semanales detectados automáticamente.
+function currentJourneyGaps(){const out=[];const closed=state.journeys.filter(j=>j.status==="CLOSED"&&j.endDate&&j.startDate).slice().sort((a,b)=>new Date(a.startDate)-new Date(b.startDate));for(let i=0;i<closed.length-1;i++){const end=closed[i].endDate,start=closed[i+1].startDate;if((new Date(start)-new Date(end))>=1440*60000)out.push({start:end,end:start})}const open=state.journeys.find(j=>j.status==="OPEN");if(open){const prev=findPreviousClosedJourney(new Date(open.startDate));if(prev&&(new Date(open.startDate)-new Date(prev.endDate))>=1440*60000)out.push({start:prev.endDate,end:open.startDate})}return out}
 function recomputeWeeklyCompensations(){
   const t=ensureTachMeta();
+  removeDuplicateWeeklyRests();
   const rests=(t.weeklyRests||[]).slice().sort((a,b)=>new Date(a.end)-new Date(b.end)||new Date(a.start)-new Date(b.start));
   const debts=[];
   for(const r of rests){
-    const minutes=Number(r.minutes)||Math.max(0,Math.round((new Date(r.end)-new Date(r.start))/60000));
+    const calc=Math.round((new Date(r.end)-new Date(r.start))/60000);
+    const minutes=Number.isFinite(calc)&&calc>0?calc:(Number(r.minutes)||0);
     r.minutes=minutes;
+    // Menos de 24 h no es un descanso semanal: no genera ni salda compensaciones.
+    if(minutes<1440){r.compGeneratedMin=0;r.compMin=0;continue;}
     // Each reduced weekly rest creates a separate debt; normal rests contribute only excess above 45 h.
     const generated=minutes<2700?Math.max(0,2700-minutes):0;
     r.compGeneratedMin=generated;
@@ -393,8 +444,24 @@ function recomputeWeeklyCompensations(){
   t.pendingCompMin=rests.reduce((sum,r)=>sum+(Number(r.compMin)||0),0);
   return t.pendingCompMin;
 }
-function addAutoWeeklyRest(start,end){const t=ensureTachMeta();t.weeklyRests=t.weeklyRests||[];const exists=t.weeklyRests.find(r=>Math.abs(new Date(r.start)-new Date(start))<60000&&Math.abs(new Date(r.end)-new Date(end))<60000);if(exists)return exists;const minutes=Math.round((new Date(end)-new Date(start))/60000);if(minutes<1440)return null;const reduced=minutes<2700,rest={id:uid("R"),start:new Date(start).toISOString(),end:new Date(end).toISOString(),minutes,reduced,outsideSpain:false,compMin:reduced?Math.max(0,2700-minutes):0,source:"auto"};t.weeklyRests.push(rest);return rest}
-function syncWeeklyRestsFromJourneys(){const t=ensureTachMeta();t.weeklyRests=t.weeklyRests||[];const sorted=state.journeys.filter(j=>j.status==="CLOSED"&&j.endDate).slice().sort((a,b)=>new Date(a.startDate)-new Date(b.startDate));let changed=false;for(let i=0;i<sorted.length-1;i++){const end=sorted[i].endDate,start=sorted[i+1].startDate;if((new Date(start)-new Date(end))>=1440*60000){const before=t.weeklyRests.length;addAutoWeeklyRest(end,start);changed=changed||t.weeklyRests.length>before}}const open=state.journeys.find(j=>j.status==="OPEN");if(open){const prev=findPreviousClosedJourney(new Date(open.startDate));if(prev&&(new Date(open.startDate)-new Date(prev.endDate))>=1440*60000){const before=t.weeklyRests.length;addAutoWeeklyRest(prev.endDate,open.startDate);changed=changed||t.weeklyRests.length>before}}const latest=t.weeklyRests.slice().sort((a,b)=>new Date(b.end)-new Date(a.end))[0];if(latest&&t.lastWeeklyRestEnd!==latest.end){t.lastWeeklyRestEnd=latest.end;changed=true}if(latest&&(!t.reducedDailyBaseAt||new Date(latest.end)>new Date(t.reducedDailyBaseAt))){t.reducedDailyUsed=0;t.reducedDailyBaseAt=latest.end;changed=true}const oldPending=Number(t.pendingCompMin)||0;const pending=recomputeWeeklyCompensations();if(oldPending!==pending||t.weeklyRests.some(r=>Number(r.compMin)!==Number(r.compGeneratedMin))){changed=true}if(changed)localStorage.setItem(DB_KEY,JSON.stringify(state));return t}
+function addAutoWeeklyRest(start,end){const t=ensureTachMeta();t.weeklyRests=t.weeklyRests||[];const exists=t.weeklyRests.find(r=>sameWeeklyRest(r,{start,end}));if(exists)return exists;const minutes=Math.round((new Date(end)-new Date(start))/60000);if(minutes<1440)return null;const reduced=minutes<2700,rest={id:uid("R"),start:new Date(start).toISOString(),end:new Date(end).toISOString(),minutes,reduced,outsideSpain:false,compMin:reduced?Math.max(0,2700-minutes):0,source:"auto"};t.weeklyRests.push(rest);return rest}
+function syncWeeklyRestsFromJourneys(){
+  const t=ensureTachMeta();t.weeklyRests=t.weeklyRests||[];
+  const snapshot=JSON.stringify([t.weeklyRests,t.pendingCompMin,t.lastWeeklyRestEnd,t.reducedDailyBaseAt,t.reducedDailyUsed]);
+  const gaps=currentJourneyGaps(),closed=state.journeys.filter(j=>j.status==="CLOSED"&&j.endDate&&j.startDate);
+  // Si se edita o borra una jornada, los descansos automáticos antiguos que ya no existen se eliminan (antes quedaban duplicados y sumaban compensación).
+  if(closed.length){
+    const spanStart=Math.min(...closed.map(j=>new Date(j.startDate).getTime())),spanEnd=Math.max(...state.journeys.filter(j=>j.startDate).map(j=>new Date(j.endDate||j.startDate).getTime()));
+    t.weeklyRests=t.weeklyRests.filter(r=>r.source!=="auto"||new Date(r.start)<spanStart||new Date(r.end)>spanEnd||gaps.some(g=>Math.abs(new Date(g.start)-new Date(r.start))<60000&&Math.abs(new Date(g.end)-new Date(r.end))<60000));
+  }
+  gaps.forEach(g=>addAutoWeeklyRest(g.start,g.end));
+  removeDuplicateWeeklyRests();
+  const latest=t.weeklyRests.slice().sort((a,b)=>new Date(b.end)-new Date(a.end))[0];
+  if(latest&&t.lastWeeklyRestEnd!==latest.end)t.lastWeeklyRestEnd=latest.end;
+  if(latest&&(!t.reducedDailyBaseAt||new Date(latest.end)>new Date(t.reducedDailyBaseAt))){t.reducedDailyUsed=0;t.reducedDailyBaseAt=latest.end}
+  recomputeWeeklyCompensations();
+  if(snapshot!==JSON.stringify([t.weeklyRests,t.pendingCompMin,t.lastWeeklyRestEnd,t.reducedDailyBaseAt,t.reducedDailyUsed]))localStorage.setItem(DB_KEY,JSON.stringify(state));
+  return t}
 function inferWeeklyRestFromStart(startDate){const t=syncWeeklyRestsFromJourneys();const prev=findPreviousClosedJourney(startDate);if(!prev)return null;const gap=Math.round((startDate-new Date(prev.endDate))/60000);if(!Number.isFinite(gap)||gap<1440)return null;const rest=addAutoWeeklyRest(prev.endDate,startDate);if(rest){t.lastWeeklyRestEnd=rest.end;t.pendingCompMin=recomputeWeeklyCompensations();t.reducedDailyUsed=0;t.reducedDailyBaseAt=rest.end;localStorage.setItem(DB_KEY,JSON.stringify(state));}return rest}
 function reducedDailyFromApp(){
   const t=ensureTachMeta();
@@ -525,7 +592,7 @@ function renderWeekCalendar(ws){
 }
 function tachRestTouchingDay(day){const next=addDays(day,1);return (state.tach.weeklyRests||[]).some(r=>new Date(r.start)<next&&new Date(r.end)>day)}
 function renderWeeklyRests(){const rows=(state.tach.weeklyRests||[]).slice().sort((a,b)=>new Date(b.start)-new Date(a.start));$("weeklyRestList").innerHTML=rows.map(r=>`<div class="rest-row"><strong>${formatDate(r.start)} → ${formatDate(r.end)}</strong><small>${r.reduced?I18N.t("reducedRest"):I18N.t("normalRest")} · ${minsToLong(r.minutes)}${r.outsideSpain?" · 🇪🇺 "+I18N.t("outsideSpain"):""}${r.compMin?` · ${minsToLong(r.compMin)} ${I18N.t("compHours")}`:""}${r.source==="auto"?" · ⚙️":""}</small></div>`).join("")||`<p>${I18N.t("noRest")}</p>`}
-$("weeklyRestForm").addEventListener("submit",e=>{e.preventDefault();const start=$("restStart").value,end=$("restEnd").value;if(!start||!end||new Date(end)<=new Date(start)){toast(I18N.t("reviewEnd"));return}const minutes=Math.round((new Date(end)-new Date(start))/60000),reduced=$("restReduced").checked,outside=$("restOutside").checked;const comp=reduced?Math.max(0,2700-minutes):0;state.tach.weeklyRests=state.tach.weeklyRests||[];const exists=state.tach.weeklyRests.find(r=>Math.abs(new Date(r.start)-new Date(start))<60000&&Math.abs(new Date(r.end)-new Date(end))<60000);if(!exists)state.tach.weeklyRests.push({id:uid("R"),start,end,minutes,reduced,outsideSpain:outside,compMin:comp,source:"manual"});state.tach.pendingCompMin=recomputeWeeklyCompensations();state.tach.consecutiveReducedWeekly=reduced?(state.tach.consecutiveReducedWeekly||0)+1:0;state.tach.reducedDailyUsed=0;state.tach.reducedDailyBaseAt=end;state.tach.lastWeeklyRestEnd=end;saveState();toast(I18N.t("restSaved"));$("weeklyRestForm").reset();renderTach()});
+$("weeklyRestForm").addEventListener("submit",e=>{e.preventDefault();const start=$("restStart").value,end=$("restEnd").value;if(!start||!end||new Date(end)<=new Date(start)){toast(I18N.t("reviewEnd"));return}const minutes=Math.round((new Date(end)-new Date(start))/60000),outside=$("restOutside").checked;if(minutes<1440){toast(DT("El descanso semanal debe durar al menos 24 h.","O descanso semanal deve durar pelo menos 24 h."));return}const reduced=minutes<2700,comp=reduced?Math.max(0,2700-minutes):0;state.tach.weeklyRests=state.tach.weeklyRests||[];const dup=state.tach.weeklyRests.find(r=>sameWeeklyRest(r,{start,end}));let added=false;if(!dup||dup.source==="auto"){if(dup)state.tach.weeklyRests=state.tach.weeklyRests.filter(r=>r!==dup);state.tach.weeklyRests.push({id:uid("R"),start,end,minutes,reduced,outsideSpain:outside,compMin:comp,source:"manual"});added=true}state.tach.pendingCompMin=recomputeWeeklyCompensations();if(added)state.tach.consecutiveReducedWeekly=reduced?(state.tach.consecutiveReducedWeekly||0)+1:0;state.tach.reducedDailyUsed=0;state.tach.reducedDailyBaseAt=end;state.tach.lastWeeklyRestEnd=end;saveState();toast(I18N.t("restSaved"));$("weeklyRestForm").reset();renderTach()});
 
 function updateUI(){const open=state.journeys.find(j=>j.status==="OPEN"),lastClosed=visibleJourneys("history").filter(j=>j.status==="CLOSED").sort((a,b)=>new Date(b.endDate)-new Date(a.endDate))[0];$("truckPlate").textContent=state.truckPlate||"---";$("journeyStatus").textContent=open?I18N.t("open"):I18N.t("closed");$("journeyStatusDot").classList.toggle("open",!!open);$("startBtn").disabled=!!open;$("finishBtn").disabled=!open;if(open){$("journeyStatusText").textContent=`${I18N.t("openStart")} ${formatDate(open.startDate)} · ${open.startKm.toLocaleString(I18N.lang)} ${I18N.t("kmUnit")}`}else if(lastClosed){$("journeyStatusText").textContent=`${I18N.t("lastFinish")} ${formatDate(lastClosed.endDate)}`}else $("journeyStatusText").textContent=I18N.t("newJourney");$("syncStatus").textContent=I18N.t("deviceSaved");updateJourneyTimer();updateManualTachButton();updateDocumentsAlert()}
 

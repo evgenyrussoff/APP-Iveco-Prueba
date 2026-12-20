@@ -1,55 +1,55 @@
 /* V5.6.2 — Contraste accesible para los dos temas */
-:root{--ui-text:#edf8f1;--ui-muted:#b6c9bd;--ui-panel:#12291e;--ui-border:rgba(190,230,207,.18);--ui-field:#091c13;--ui-field-text:#f2fff7;--ui-accent:#63e6a2}
+:root{--ui-text:#edf2f8;--ui-muted:#b6bec9;--ui-panel:#121b29;--ui-border:rgba(190,207,230,.18);--ui-field:#09111c;--ui-field-text:#f2f8ff;--ui-accent:#74a4e9}
 body:not(.light-theme) .home-ring-svg text{fill:#fff!important}
-body:not(.light-theme) .ring text{fill:#edf8f1!important}
-body.light-theme{--ui-text:#17271e;--ui-muted:#586d60;--ui-panel:#fff;--ui-border:#d6e4da;--ui-field:#fff;--ui-field-text:#17271e;--ui-accent:#087c4b}
+body:not(.light-theme) .ring text{fill:#edf2f8!important}
+body.light-theme{--ui-text:#171e27;--ui-muted:#5d6774;--ui-panel:#fff;--ui-border:#d6dce4;--ui-field:#fff;--ui-field-text:#171e27;--ui-accent:#08357c}
 body.light-theme .home-ring-svg text{fill:#fff!important}
-body.light-theme .ring text{fill:#173b29!important}
+body.light-theme .ring text{fill:#17263b!important}
 /* Contenido de pantallas: evitar textos heredados oscuros sobre tarjetas oscuras */
 body:not(.light-theme) .form-card,body:not(.light-theme) .stats-wrap,body:not(.light-theme) .history-wrap{color:var(--ui-text)}
 body:not(.light-theme) .list-card p,body:not(.light-theme) .journey-row small,body:not(.light-theme) .history-row small,body:not(.light-theme) .rest-row small,body:not(.light-theme) .fuel-history-row span,body:not(.light-theme) .document-row-main small,body:not(.light-theme) .calendar-note,body:not(.light-theme) .calendar-legend{color:var(--ui-muted)!important}
-body:not(.light-theme) .section-title,body:not(.light-theme) .analytics-heading strong{color:#a8edc2}
-body:not(.light-theme) .history-month summary b{color:#d8e9de;background:#254335}
-body:not(.light-theme) .history-weekly-rest{background:#1a3427;color:#d7e9dd;border-color:var(--ui-border)}
-body:not(.light-theme) .document-row-actions button{color:#edf8f1}
-body:not(.light-theme) .document-status{color:#baf2ce}
-body:not(.light-theme) .weekend-day{color:#e8f7ed}
-body:not(.light-theme) .calendar-day{color:#edf8f1}
-body:not(.light-theme) .payroll-dialog{color:#edf8f1}
-body:not(.light-theme) .payroll-dialog p,body:not(.light-theme) .payroll-dialog .note{color:#b6c9bd}
-body:not(.light-theme) .modal-card,body:not(.light-theme) dialog{color:#edf8f1}
-body:not(.light-theme) .modal-card p,body:not(.light-theme) dialog p{color:#b6c9bd}
-body:not(.light-theme) .form-card label,body:not(.light-theme) .settings-card label{color:#e5f4eb}
-body:not(.light-theme) input,body:not(.light-theme) select,body:not(.light-theme) textarea{color:#f2fff7}
+body:not(.light-theme) .section-title,body:not(.light-theme) .analytics-heading strong{color:#a8c6ed}
+body:not(.light-theme) .history-month summary b{color:#d8e0e9;background:#253143}
+body:not(.light-theme) .history-weekly-rest{background:#1a2534;color:#d7dfe9;border-color:var(--ui-border)}
+body:not(.light-theme) .document-row-actions button{color:#edf2f8}
+body:not(.light-theme) .document-status{color:#bad3f2}
+body:not(.light-theme) .weekend-day{color:#e8eff7}
+body:not(.light-theme) .calendar-day{color:#edf2f8}
+body:not(.light-theme) .payroll-dialog{color:#edf2f8}
+body:not(.light-theme) .payroll-dialog p,body:not(.light-theme) .payroll-dialog .note{color:#b6bec9}
+body:not(.light-theme) .modal-card,body:not(.light-theme) dialog{color:#edf2f8}
+body:not(.light-theme) .modal-card p,body:not(.light-theme) dialog p{color:#b6bec9}
+body:not(.light-theme) .form-card label,body:not(.light-theme) .settings-card label{color:#e5ecf4}
+body:not(.light-theme) input,body:not(.light-theme) select,body:not(.light-theme) textarea{color:#f2f8ff}
 /* Modo claro: textos secundarios y elementos internos que conservaban colores claros */
-body.light-theme .form-card,body.light-theme .stats-wrap,body.light-theme .history-wrap{color:#17271e}
-body.light-theme .list-card p,body.light-theme .journey-row small,body.light-theme .history-row small,body.light-theme .rest-row small,body.light-theme .fuel-history-row span,body.light-theme .document-row-main small,body.light-theme .calendar-note,body.light-theme .calendar-legend{color:#586d60!important}
-body.light-theme .section-title,body.light-theme .analytics-heading strong{color:#145c3d}
-body.light-theme .history-month summary b{color:#435b4b;background:#e8f1eb}
-body.light-theme .history-weekly-rest{background:#f1f6f2;color:#435b4b;border-color:#d6e4da}
-body.light-theme .document-row-actions button{color:#294435}
-body.light-theme .document-status{color:#087a3d}
-body.light-theme .weekend-day{color:#294435}
-body.light-theme .calendar-day{color:#1b3024}
-body.light-theme .payroll-dialog{color:#17271e}
-body.light-theme .payroll-dialog p,body.light-theme .payroll-dialog .note{color:#586d60}
-body.light-theme .modal-card,body.light-theme dialog{color:#17271e}
-body.light-theme .modal-card p,body.light-theme dialog p{color:#586d60}
-body.light-theme .form-card label,body.light-theme .settings-card label{color:#213b2b}
-body.light-theme .form-card input,body.light-theme .form-card select,body.light-theme .form-card textarea,body.light-theme .settings-card input,body.light-theme .settings-card select,body.light-theme .settings-card textarea{color:#17271e}
-body.light-theme .form-card input::placeholder,body.light-theme .form-card textarea::placeholder,body.light-theme .settings-card input::placeholder{color:#718579}
+body.light-theme .form-card,body.light-theme .stats-wrap,body.light-theme .history-wrap{color:#171e27}
+body.light-theme .list-card p,body.light-theme .journey-row small,body.light-theme .history-row small,body.light-theme .rest-row small,body.light-theme .fuel-history-row span,body.light-theme .document-row-main small,body.light-theme .calendar-note,body.light-theme .calendar-legend{color:#5d6774!important}
+body.light-theme .section-title,body.light-theme .analytics-heading strong{color:#14305c}
+body.light-theme .history-month summary b{color:#434e5b;background:#e8ecf1}
+body.light-theme .history-weekly-rest{background:#f1f3f6;color:#434e5b;border-color:#d6dce4}
+body.light-theme .document-row-actions button{color:#293444}
+body.light-theme .document-status{color:#08387a}
+body.light-theme .weekend-day{color:#293444}
+body.light-theme .calendar-day{color:#1b2430}
+body.light-theme .payroll-dialog{color:#171e27}
+body.light-theme .payroll-dialog p,body.light-theme .payroll-dialog .note{color:#5d6774}
+body.light-theme .modal-card,body.light-theme dialog{color:#171e27}
+body.light-theme .modal-card p,body.light-theme dialog p{color:#5d6774}
+body.light-theme .form-card label,body.light-theme .settings-card label{color:#212c3b}
+body.light-theme .form-card input,body.light-theme .form-card select,body.light-theme .form-card textarea,body.light-theme .settings-card input,body.light-theme .settings-card select,body.light-theme .settings-card textarea{color:#171e27}
+body.light-theme .form-card input::placeholder,body.light-theme .form-card textarea::placeholder,body.light-theme .settings-card input::placeholder{color:#78818d}
 body.light-theme .tach-grid .tach-available-card{color:#fff}
 body.light-theme .tach-grid .tach-available-card strong,body.light-theme .tach-grid .tach-available-card span{color:#fff!important}
-body.light-theme .tach-grid .tach-main-card strong{color:#145c3d}
-body.light-theme .tach-grid .tach-main-card span{color:#586d60}
-body.light-theme .status-good{background:#e4f5eb;color:#086b3e}
-body.light-theme .status-data{background:#edf1ee;color:#43564a}
+body.light-theme .tach-grid .tach-main-card strong{color:#14305c}
+body.light-theme .tach-grid .tach-main-card span{color:#5d6774}
+body.light-theme .status-good{background:#e4ebf5;color:#082f6b}
+body.light-theme .status-data{background:#edeff1;color:#434b56}
 body.light-theme .status-warn{background:#fff3d7;color:#705000}
 body.light-theme .status-bad{background:#ffe4e1;color:#a11f1a}
 /* Controles e iconos de compartir */
 .share-btn{display:flex;align-items:center;justify-content:center;gap:9px;min-height:50px;font-weight:850}
 .share-icon{width:22px;height:22px;flex:0 0 22px;display:block}
-.share-whatsapp{background:linear-gradient(145deg,#25d366,#128c4a)!important;color:#fff!important;border-color:rgba(255,255,255,.24)!important}
+.share-whatsapp{background:linear-gradient(145deg,#2d79da,#12458c)!important;color:#fff!important;border-color:rgba(255,255,255,.24)!important}
 .share-email{background:linear-gradient(145deg,#3195df,#1767ad)!important;color:#fff!important}
 body.light-theme .share-whatsapp,body.light-theme .share-email{color:#fff!important}
 .share-btn:focus-visible{outline:3px solid #f4c95d;outline-offset:3px}
@@ -58,82 +58,128 @@ body.light-theme .share-whatsapp,body.light-theme .share-email{color:#fff!import
 /* V5.6.3 — Contraste revisado con navegador real (ambos temas) */
 .home-ring-svg text{fill:#fff!important}
 .toast{bottom:auto!important;top:calc(env(safe-area-inset-top,0px) + 12px);transform:translate(-50%,-16px)}.toast.show{transform:translate(-50%,0)}
-body .home-actions .main-action.start{background:linear-gradient(#138552,#0a6f43)!important;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+body .home-actions .main-action.start{background:linear-gradient(#134085,#0a326f)!important;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.45)}
 body .home-actions .main-action.finish{background:linear-gradient(#e5574d,#b3261e)!important;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.45)}
 body .home-actions .main-action.fuel{background:linear-gradient(#f6b64a,#d98a00)!important;color:#241600!important;text-shadow:none}
 .main-action:disabled{opacity:.6}
 .mini-bar.current small{font-weight:900;color:var(--ui-accent)}
-body:not(.light-theme) .tach-grid article span,body:not(.light-theme) .tach-main-card span{color:#c4d6cb}
-body:not(.light-theme) .tach-grid article b{color:#f2fff7}
-body:not(.light-theme) .calendar-day strong,body:not(.light-theme) .calendar-day small{color:#d4e6db}
-body:not(.light-theme) .calendar-day b.metric-good,body:not(.light-theme) .history-metric.metric-good{color:#6ee7a3}
+body:not(.light-theme) .tach-grid article span,body:not(.light-theme) .tach-main-card span{color:#c4ccd6}
+body:not(.light-theme) .tach-grid article b{color:#f2f8ff}
+body:not(.light-theme) .calendar-day strong,body:not(.light-theme) .calendar-day small{color:#d4dce6}
+body:not(.light-theme) .calendar-day b.metric-good,body:not(.light-theme) .history-metric.metric-good{color:#80adea}
 body:not(.light-theme) .calendar-day b.metric-warn,body:not(.light-theme) .history-metric.metric-yellow{color:#ffd166}
 body:not(.light-theme) .calendar-day b.metric-bad,body:not(.light-theme) .history-metric.metric-red{color:#ff9a90}
 body.light-theme .calendar-day b.metric-warn,body.light-theme .history-metric.metric-yellow{color:#7a5800}
-body.light-theme .document-status{background:#e7f4ed}
+body.light-theme .document-status{background:#e7ecf4}
 body.light-theme .document-soon .document-status{color:#7a5800;background:#fff1c2}
 body.light-theme .document-expired .document-status{color:#a11f1a;background:#ffe1df}
-body.light-theme .document-row-actions button{background:#eef4f0}
+body.light-theme .document-row-actions button{background:#eef1f4}
 body.light-theme .document-row-actions .document-delete{background:#fff0ee}
 /* V5.6.3 — Tarjetas que seguían blancas en modo oscuro */
-body:not(.light-theme) .history-month,body:not(.light-theme) .history-year,body:not(.light-theme) .list-card,body:not(.light-theme) .next-expiring-card{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03)),#0f2419!important;border-color:var(--ui-border);color:var(--ui-text)}
-body:not(.light-theme) .history-month summary,body:not(.light-theme) .history-year summary{color:#a8edc2}
-body:not(.light-theme) .history-month strong,body:not(.light-theme) .history-year strong,body:not(.light-theme) .list-card strong,body:not(.light-theme) .next-expiring-content strong{color:#edf8f1}
-body:not(.light-theme) .history-month small,body:not(.light-theme) .history-year small,body:not(.light-theme) .list-card small,body:not(.light-theme) .list-card span:not([class]),body:not(.light-theme) .next-expiring-content small{color:#b6c9bd}
-body:not(.light-theme) .history-metric.metric-green,body:not(.light-theme) .history-metric.metric-ok{color:#6ee7a3}
-body:not(.light-theme) .week-calendar-head,body:not(.light-theme) .week-calendar-head *,body:not(.light-theme) .calendar-day span{color:#d4e6db}
+body:not(.light-theme) .history-month,body:not(.light-theme) .history-year,body:not(.light-theme) .list-card,body:not(.light-theme) .next-expiring-card{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03)),#0f1824!important;border-color:var(--ui-border);color:var(--ui-text)}
+body:not(.light-theme) .history-month summary,body:not(.light-theme) .history-year summary{color:#a8c6ed}
+body:not(.light-theme) .history-month strong,body:not(.light-theme) .history-year strong,body:not(.light-theme) .list-card strong,body:not(.light-theme) .next-expiring-content strong{color:#edf2f8}
+body:not(.light-theme) .history-month small,body:not(.light-theme) .history-year small,body:not(.light-theme) .list-card small,body:not(.light-theme) .list-card span:not([class]),body:not(.light-theme) .next-expiring-content small{color:#b6bec9}
+body:not(.light-theme) .history-metric.metric-green,body:not(.light-theme) .history-metric.metric-ok{color:#80adea}
+body:not(.light-theme) .week-calendar-head,body:not(.light-theme) .week-calendar-head *,body:not(.light-theme) .calendar-day span{color:#d4dce6}
 /* Modo claro: cifras, etiquetas y botones que heredaban colores del modo oscuro */
-body.light-theme .stats-grid article small,body.light-theme .period-card span,body.light-theme .analytics-card small,body.light-theme .tach-grid article small,body.light-theme .tach-main-card small,body.light-theme .tach-grid article span,body.light-theme .history-year small,body.light-theme .next-expiring-content small,body.light-theme #monthlyCloseScreen span:not([class]){color:#44594b}
-body.light-theme .stats-grid article strong,body.light-theme .period-card strong,body.light-theme .tach-grid article strong,body.light-theme .tach-main-card strong,body.light-theme .analytics-kicker,body.light-theme .analytics-card-head small{color:#0a6b3f}
-body.light-theme .next-expiring-content strong{color:#17271e}
-body.light-theme .backup-status,body.light-theme .note{color:#3f5547}
-body.light-theme .period-change-btn,body.light-theme .save-btn,body.light-theme .manual-tach-btn{background:linear-gradient(#138552,#0a6f43)!important;color:#fff!important}
+body.light-theme .stats-grid article small,body.light-theme .period-card span,body.light-theme .analytics-card small,body.light-theme .tach-grid article small,body.light-theme .tach-main-card small,body.light-theme .tach-grid article span,body.light-theme .history-year small,body.light-theme .next-expiring-content small,body.light-theme #monthlyCloseScreen span:not([class]){color:#444d59}
+body.light-theme .stats-grid article strong,body.light-theme .period-card strong,body.light-theme .tach-grid article strong,body.light-theme .tach-main-card strong,body.light-theme .analytics-kicker,body.light-theme .analytics-card-head small{color:#0a306b}
+body.light-theme .next-expiring-content strong{color:#171e27}
+body.light-theme .backup-status,body.light-theme .note{color:#3f4955}
+body.light-theme .period-change-btn,body.light-theme .save-btn,body.light-theme .manual-tach-btn{background:linear-gradient(#134085,#0a326f)!important;color:#fff!important}
 .share-email{background:linear-gradient(#2f7de1,#1b55b3)!important;color:#fff!important}
-.share-whatsapp{background:linear-gradient(#25c466,#0f8a43)!important;color:#fff!important}
+.share-whatsapp{background:linear-gradient(#2770d0,#0f448a)!important;color:#fff!important}
 .main-action.start:disabled{opacity:.8}
-body.light-theme .tach-available-card small,body.light-theme .tach-available-card span{color:#3f5547!important}
-body.light-theme .tach-available-card strong{color:#0a6b3f!important}
-body.light-theme .next-expiring-card{background:linear-gradient(135deg,#fff,#eef7f1)!important;border-color:#d9e9df}
-body.light-theme .next-expiring-content strong{color:#17271e!important}
-body.light-theme .next-expiring-content small{color:#44594b!important}
-body.light-theme .note,body.light-theme .backup-status{color:#364a3e}
+body.light-theme .tach-available-card small,body.light-theme .tach-available-card span{color:#3f4955!important}
+body.light-theme .tach-available-card strong{color:#0a306b!important}
+body.light-theme .next-expiring-card{background:linear-gradient(135deg,#fff,#eef2f7)!important;border-color:#d9e0e9}
+body.light-theme .next-expiring-content strong{color:#171e27!important}
+body.light-theme .next-expiring-content small{color:#444d59!important}
+body.light-theme .note,body.light-theme .backup-status{color:#363f4a}
 body.light-theme .share-whatsapp span,body.light-theme .share-email span{color:#fff!important}
-body.light-theme .tach-available-card small,body.light-theme .tach-available-card span{color:#d9f3e4!important}
+body.light-theme .tach-available-card small,body.light-theme .tach-available-card span{color:#d9e4f3!important}
 body.light-theme .tach-available-card strong{color:#fff!important}
-body.light-theme .next-expiring-content span{color:#0a6b3f!important}
+body.light-theme .next-expiring-content span{color:#0a306b!important}
 body.light-theme .expiring-soon .next-expiring-content span{color:#7a5800!important}
 body.light-theme .expiring-expired .next-expiring-content span{color:#a11f1a!important}
-body:not(.light-theme) .list-card h2,body:not(.light-theme) .list-card h3,body:not(.light-theme) .list-card label{color:#edf8f1}
-body:not(.light-theme) .history-year span:not([class]),body:not(.light-theme) .history-month span:not([class]),body:not(.light-theme) .list-card span:not([class]){color:#d4e6db}
-.share-whatsapp{background:linear-gradient(#0d8040,#0a6a35)!important}
-body.light-theme .note,body.light-theme .backup-status{opacity:1;color:#364a3e}
-body:not(.light-theme) #monthlyCloseScreen .list-card{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03)),#0f2419!important;box-shadow:none;border:1px solid var(--ui-border)}
-body.light-theme .note,body.light-theme .backup-status{color:#26382d!important}
-body:not(.light-theme) #monthlyCloseScreen h2,body:not(.light-theme) #monthlyCloseScreen h3{color:#a8edc2!important}
-body:not(.light-theme) #monthlyCloseScreen label{color:#d4e6db!important}
-.share-whatsapp{background:linear-gradient(#0b7338,#095e2e)!important}
+body:not(.light-theme) .list-card h2,body:not(.light-theme) .list-card h3,body:not(.light-theme) .list-card label{color:#edf2f8}
+body:not(.light-theme) .history-year span:not([class]),body:not(.light-theme) .history-month span:not([class]),body:not(.light-theme) .list-card span:not([class]){color:#d4dce6}
+.share-whatsapp{background:linear-gradient(#0d3e80,#0a326a)!important}
+body.light-theme .note,body.light-theme .backup-status{opacity:1;color:#363f4a}
+body:not(.light-theme) #monthlyCloseScreen .list-card{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03)),#0f1824!important;box-shadow:none;border:1px solid var(--ui-border)}
+body.light-theme .note,body.light-theme .backup-status{color:#262e38!important}
+body:not(.light-theme) #monthlyCloseScreen h2,body:not(.light-theme) #monthlyCloseScreen h3{color:#a8c6ed!important}
+body:not(.light-theme) #monthlyCloseScreen label{color:#d4dce6!important}
+.share-whatsapp{background:linear-gradient(#0b3773,#092d5e)!important}
 
 /* V5.6.4 */
-body.light-theme .auto-btn{background:linear-gradient(#138552,#0a6f43)!important;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+body.light-theme .auto-btn{background:linear-gradient(#134085,#0a326f)!important;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.35)}
 .tach-grid .tach-available-card{padding-right:92px}
 .tach-grid .tach-available-card:before{width:58px;height:58px;right:18px;mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px))}
 /* V5.6.4 — Bloque de incentivos en modo oscuro */
-body:not(.light-theme) .finish-payroll-entry h3{color:#a8edc2}
-body:not(.light-theme) .finish-payroll-entry select,body:not(.light-theme) .payroll-manual-entry select{background:rgba(4,20,14,.92)!important;color:#f2fff7!important}
-body:not(.light-theme) .finish-payroll-entry option,body:not(.light-theme) .payroll-manual-entry option{background:#0f2419;color:#f2fff7}
-body.light-theme .finish-payroll-entry h3{color:#0a6b3f}
+body:not(.light-theme) .finish-payroll-entry h3{color:#a8c6ed}
+body:not(.light-theme) .finish-payroll-entry select,body:not(.light-theme) .payroll-manual-entry select{background:rgba(4,10,20,.92)!important;color:#f2f8ff!important}
+body:not(.light-theme) .finish-payroll-entry option,body:not(.light-theme) .payroll-manual-entry option{background:#0f1824;color:#f2f8ff}
+body.light-theme .finish-payroll-entry h3{color:#0a306b}
 /* V5.6.4 — Ajustes finos de contraste (inicio y resumen de Caducidades) */
 body .home-actions .main-action.caducidades.documents-alert-expired{color:#7d120d!important}
 body .home-actions .main-action.caducidades.documents-alert-soon{color:#5a4100!important}
-.home-screen .secondary-action{color:#0a3a25!important}
-.home-screen .icon-btn{color:#08452c}
+.home-screen .secondary-action{color:#0a1d3a!important}
+.home-screen .icon-btn{color:#082045}
 body:not(.light-theme) #documentsScreen article:has(> strong + small){background:rgba(255,255,255,.07)!important;border:1px solid var(--ui-border)}
-body:not(.light-theme) #documentsScreen article:has(> strong + small) strong{color:#6ee7a3}
+body:not(.light-theme) #documentsScreen article:has(> strong + small) strong{color:#80adea}
 body:not(.light-theme) #documentsScreen article.summary-soon strong{color:#ffd166}
 body:not(.light-theme) #documentsScreen article.summary-expired strong{color:#ff9a90}
-body:not(.light-theme) #documentsScreen article:has(> strong + small) small{color:#c4d6cb}
-body.light-theme #documentsScreen article:has(> strong + small){background:#fff!important;border:1px solid #d9e9df}
-body.light-theme #documentsScreen article:has(> strong + small) strong{color:#0a6b3f}
+body:not(.light-theme) #documentsScreen article:has(> strong + small) small{color:#c4ccd6}
+body.light-theme #documentsScreen article:has(> strong + small){background:#fff!important;border:1px solid #d9e0e9}
+body.light-theme #documentsScreen article:has(> strong + small) strong{color:#0a306b}
 body.light-theme #documentsScreen article.summary-soon strong{color:#7a5800}
 body.light-theme #documentsScreen article.summary-expired strong{color:#a11f1a}
-body.light-theme #documentsScreen article:has(> strong + small) small{color:#44594b}
+body.light-theme #documentsScreen article:has(> strong + small) small{color:#444d59}
+
+/* V2.2: selector de incentivo manual legible en modo oscuro */
+body:not(.light-theme) .payroll-entry-row select{background:rgba(4,10,20,.92)!important;color:#f2f8ff!important}
+
+/* V2.3: detalle de jornada en modo lectura / edición */
+.detail-edit-btn{flex:0 0 auto!important;min-width:0;padding:9px 12px!important;font-size:13px!important}
+.detail-input{display:none!important}
+.detail-editing .detail-input{display:block!important;width:100%;box-sizing:border-box}
+.detail-editing .two-inputs.detail-input{display:grid!important}
+.detail-editing .detail-line strong[data-editable]{display:none}
+.detail-editing .detail-end-field.detail-off{display:none!important}
+#detailSaveBtn[hidden]{display:none!important}
+#journeyDetailForm:not(.detail-editing) .form-actions{grid-template-columns:1fr}
+#journeyDetailForm:not(.detail-editing) #journeyNote{opacity:.92;cursor:default}
+
+/* V2.3: selector "Elegir fecha" y salario acumulado por día */
+.date-pick{position:relative;display:flex;align-items:center;width:100%;min-height:46px;box-sizing:border-box;padding:0 14px;border-radius:13px;cursor:pointer;border:1px solid rgba(116,164,233,.45);background:rgba(36,118,212,.22);color:#cfe3ff}
+.date-pick .date-pick-text{pointer-events:none;font-weight:800;font-size:15px}
+.date-pick.has-value{background:rgba(36,118,212,.34);color:#fff}
+.date-pick input[type=date]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0;margin:0}
+body.light-theme .date-pick{background:#e7f0fc;border-color:#9db8dd;color:#114b99}
+body.light-theme .date-pick.has-value{color:#0c2240}
+.payroll-daily-title{margin:16px 0 8px;font-size:16px}
+.pd-today{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:rgba(36,118,212,.22);border:1px solid rgba(116,164,233,.4);margin-bottom:8px}
+.pd-today strong{font-size:19px}
+.pd-list{max-height:340px;overflow-y:auto;border-radius:12px;border:1px solid rgba(116,164,233,.2)}
+.pd-row{display:grid;grid-template-columns:.9fr 1.1fr 1fr 1.1fr;gap:6px;align-items:center;padding:9px 10px;font-size:12.5px;border-top:1px solid rgba(116,164,233,.14)}
+.pd-row:first-child{border-top:0}
+.pd-row strong{text-align:right;font-size:13px}
+.pd-head{position:sticky;top:0;font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:.3px;opacity:.85;background:rgba(7,21,43,.96)}
+.pd-work{background:rgba(36,118,212,.14)}
+body.light-theme .pd-today{background:#e7f0fc;border-color:#9db8dd}
+body.light-theme .pd-head{background:#eef4fc}
+body.light-theme .pd-work{background:#e7f0fc}
+body.light-theme .pd-list,body.light-theme .pd-row{border-color:#d3dfef}
+body:not(.light-theme) #journeyDetailForm .map-link{color:#8fc0ff}
+
+/* V2.4: periodo pendiente de envío y reenvío del último informe */
+.payroll-pending-note{margin:8px 0 12px;padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.4;background:rgba(240,176,48,.16);border:1px solid rgba(240,176,48,.45);color:#ffe3a6}
+body.light-theme .payroll-pending-note{background:#fff4d9;border-color:#e0b34f;color:#6b4a00}
+.payroll-pending-note[hidden]{display:none!important}
+.salary-resend-btn{width:100%;margin-top:10px;flex:none!important}
+.salary-resend-panel{margin-top:10px}
+.salary-resend-panel[hidden]{display:none!important}
+.salary-resend-panel textarea{min-height:180px}
+body:not(.light-theme) .consumption-month-row>strong,body:not(.light-theme) .consumption-month-row>span{color:#8fc0ff!important}

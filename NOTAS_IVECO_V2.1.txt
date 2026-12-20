@@ -1,0 +1,12 @@
+Iveco V2.1 — salario, incentivos y cierre mensual
+
+- Ajustes salariales: campos para nombre y número de WhatsApp del destinatario.
+- Reparada la navegación del botón Cierre del mes: handler delegado de captura y apertura sin dependencias de bloques inexistentes.
+- Cierre mensual con bloque de incentivo manual con fecha, lista de registros, periodo salarial e informe.
+- Fin de Jornada y cierre mensual: Dieta Nacional, Dieta Internacional, Fin de semana, Carga, Descarga, Festivo y Anticipo.
+- Carga, Descarga y Festivo aparecen en el informe con importe pendiente de rellenar manualmente.
+- Anticipo pide importe al registrarse y se descuenta de la estimación salarial.
+- Informe editable, guardable en historial salarial/backup y envío a WhatsApp mediante número configurado.
+- Texto del informe: saludo personalizado, dietas por días, fines de semana por fecha, carga/descarga/festivos por fecha, anticipos y despedida.
+- Cierre automático del periodo anterior cuando han pasado tres días del nuevo mes y no existe archivo.
+- Versión visible y caché PWA actualizadas a V2.1.

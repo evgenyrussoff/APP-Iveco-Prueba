@@ -1,0 +1,30 @@
+Iveco V2.2 — correcciones sobre V2.1
+
+CIERRE MENSUAL / SALARIO
+- Guardar informe: ahora un informe guardado durante el mes queda como "Provisional" y se actualiza cada vez que se pulsa Guardar. Pasa a definitivo al acabar el mes (al guardarlo en los 3 días de gracia o por el guardado automático).
+- No se crean cierres vacíos: el guardado automático ignora los meses sin jornadas ni incentivos (y se eliminan los cierres automáticos vacíos creados por V2.1).
+- Guardado automático de todos los meses pendientes (no solo el anterior) si la app no se abre durante varios meses.
+- Fin de semana: un único importe por fecha, aunque se haya añadido en Fin de Jornada y también a mano.
+- Al guardar el mes cerrado dentro de los 3 días de gracia, el informe en pantalla se limpia para no mezclarlo con el mes nuevo.
+- Incentivos de Fin de Jornada: si el cierre de la jornada falla, no se duplican al reintentar.
+- Salario base diario: se puede guardar 0; si el campo queda vacío vuelve a 55,40 €.
+- Quitado "Km ferry / tren" (ya no existe esa opción). Los km se muestran sin decimales.
+- Informe: "1 día / 2 días". Los importes del informe usan siempre formato español.
+- Se mantienen WhatsApp, nombre y número del destinatario.
+
+ESTADÍSTICAS
+- Periodo mensual por defecto: día 1 al último día del mes (antes 26→25). Se migra automáticamente la configuración antigua de 26 (si habías elegido otro día, se respeta).
+- Corregido un error de cálculo cuando el periodo empezaba el día 1 (terminaba el día anterior y los km del mes salían a 0).
+- Meses con formato correcto ("Noviembre de 2026", antes "Noviembre De 2026").
+
+INTERFAZ
+- Botón "Generar Informe" mostraba "Guardar" y "Atrás" mostraba "Cancelar" (el traductor sobrescribía los botones). Corregido.
+- Selector de incentivo manual ilegible en modo oscuro (texto claro sobre fondo blanco). Corregido.
+- Quedaban ~370 colores verdes sin pasar a azul. Corregidos.
+- Cabecera "Iveco V2.2" coherente con la versión.
+
+PORTUGUÉS
+- Traducidas las pantallas de Cierre del mes, Salario e incentivos, Estadística del salario y el bloque de incentivos de Fin de Jornada. El texto del informe que se envía por WhatsApp se mantiene siempre en español.
+
+ARCHIVOS
+- Versión 2.2, caché PWA iveco-v2.2-cache, manifiestos actualizados.

@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="enhance.css">
   <link rel="stylesheet" href="contrast.css">
-  <title>Iveco V2.0</title>
+  <title>Iveco V2.1</title>
 </head>
 <body>
   <main id="app" class="app-shell">
@@ -25,7 +25,7 @@
         <div class="brand-block">
           <div class="brand">
             <img src="icon-192.png" alt="" class="brand-icon">
-            <div class="brand-copy"><div class="brand-heading-row"><div class="brand-title">Iveco V2.0</div><span id="appVersion" class="app-version">V2.0</span></div><div class="brand-sub">Jornadas · Repostajes · Estadísticas</div></div>
+            <div class="brand-copy"><div class="brand-heading-row"><div class="brand-title">Iveco V2.1</div><span id="appVersion" class="app-version">V2.1</span></div><div class="brand-sub">Jornadas · Repostajes · Estadísticas</div></div>
           </div>
           <div class="sync-pill" id="syncStatus">📱 Datos se guardan en éste dispositivo</div>
         </div>
@@ -107,7 +107,7 @@
     <section id="statsScreen" class="screen">
       <header class="page-head"><button class="back" data-back>←</button><h1>Estadísticas</h1><button id="resetStatsBtn" class="reset-btn" title="Reiniciar estadísticas">↺ Reiniciar</button></header>
       <div class="stats-wrap">
-        <div class="period-row"><div class="period-card"><span>Periodo en curso</span><strong id="periodLabel">26 → 25</strong></div><button id="changePeriodBtn" class="period-change-btn" type="button">Cambiar periodo</button></div>
+        <div class="period-row"><div class="period-card"><span>Periodo en curso</span><strong id="periodLabel">1 → 30</strong></div><button id="changePeriodBtn" class="period-change-btn" type="button">Cambiar periodo</button></div>
         <div id="periodEditor" class="period-editor hidden"><label>Primer día del periodo mensual<select id="periodStartDay"></select></label><div class="form-actions"><button id="cancelPeriodBtn" type="button" class="cancel-btn">Cancelar</button><button id="savePeriodBtn" type="button" class="save-btn">Guardar</button></div></div>
         <div class="stats-grid">
           <article><small id="statMonthLabel">Km mes en curso</small><strong id="monthKm">0 km</strong></article>
@@ -133,7 +133,7 @@
 
     <section id="kilometresHistoryScreen" class="screen">
       <header class="page-head"><button id="kilometresHistoryBack" class="back" type="button">←</button><h1 id="kilometresHistoryTitle">Kilómetros recorridos</h1></header>
-      <div class="history-wrap"><p class="note" id="kilometresHistoryNote">Kilómetros por periodos mensuales configurados, del día 26 al día 25.</p><div id="kilometresHistoryList"></div></div>
+      <div class="history-wrap"><p class="note" id="kilometresHistoryNote">Kilómetros por periodos mensuales configurados (por defecto, del día 1 al último día de cada mes).</p><div id="kilometresHistoryList"></div></div>
     </section>
 
 
@@ -241,14 +241,14 @@
     </section>
 
     <section id="journeyDetailScreen" class="screen">
-      <header class="page-head"><button id="journeyDetailBack" class="back" type="button">←</button><h1 id="journeyDetailTitle">Detalle de Jornada</h1></header>
+      <header class="page-head"><button id="journeyDetailBack" class="back" type="button">←</button><h1 id="journeyDetailTitle">Detalle de Jornada</h1><button id="detailEditBtn" type="button" class="period-change-btn detail-edit-btn">✏️ Modificar</button></header>
       <form id="journeyDetailForm" class="form-card">
         <input id="detailJourneyId" type="hidden">
-        <div class="detail-card"><h2>Inicio</h2><div class="detail-line"><span>Fecha y hora</span><strong id="detailStart">—</strong></div><div class="detail-line"><span>Kilómetros</span><strong id="detailStartKm">—</strong></div><div class="detail-line"><span>Lugar</span><strong id="detailStartPlace">—</strong></div><a id="detailStartMap" class="map-link" target="_blank" rel="noopener">Ver ubicación en Google Maps</a></div>
-        <div class="detail-card"><h2>Fin</h2><div class="detail-line"><span>Fecha y hora</span><strong id="detailEnd">—</strong></div><div class="detail-line"><span>Kilómetros</span><strong id="detailEndKm">—</strong></div><div class="detail-line"><span>Lugar</span><strong id="detailEndPlace">—</strong></div><a id="detailEndMap" class="map-link" target="_blank" rel="noopener">Ver ubicación en Google Maps</a></div>
-        <div class="detail-card"><h2>Información detallada</h2><div class="detail-line"><span>Kilómetros</span><strong id="detailKm">—</strong></div><div class="detail-line"><span>Horas conducidas</span><strong id="detailDrive">—</strong></div><div class="detail-line"><span>Duración de la jornada</span><strong id="detailDuration">—</strong></div><div class="detail-line"><span id="detailPauseLabel">Pausa realizada</span><strong id="detailPause">—</strong></div></div>
-        <label class="notes-label">📝 <span id="incidentsLabel">Incidencias / Notas del conductor</span><textarea id="journeyNote" rows="5" placeholder="Escribe aquí cualquier incidencia u observación de la jornada…"></textarea></label>
-        <div class="form-actions"><button id="journeyDetailBackBottom" type="button" class="cancel-btn">Volver</button><button class="save-btn" type="submit">Guardar cambios</button></div>
+        <div class="detail-card"><h2>Inicio</h2><div class="detail-line"><span>Fecha y hora</span><strong id="detailStart" data-editable>—</strong><input id="detailEditStart" class="detail-input" type="datetime-local"></div><div class="detail-line"><span>Kilómetros</span><strong id="detailStartKm" data-editable>—</strong><input id="detailEditStartKm" class="detail-input" type="number" min="0" step="1" inputmode="numeric"></div><div class="detail-line"><span>Lugar</span><strong id="detailStartPlace" data-editable>—</strong><input id="detailEditStartPlace" class="detail-input" type="text" placeholder="Ciudad, País"></div><a id="detailStartMap" class="map-link" target="_blank" rel="noopener">Ver ubicación en Google Maps</a></div>
+        <div class="detail-card"><h2>Fin</h2><div class="detail-line detail-end-field"><span>Fecha y hora</span><strong id="detailEnd" data-editable>—</strong><input id="detailEditEnd" class="detail-input" type="datetime-local"></div><div class="detail-line detail-end-field"><span>Kilómetros</span><strong id="detailEndKm" data-editable>—</strong><input id="detailEditEndKm" class="detail-input" type="number" min="0" step="1" inputmode="numeric"></div><div class="detail-line detail-end-field"><span>Lugar</span><strong id="detailEndPlace" data-editable>—</strong><input id="detailEditEndPlace" class="detail-input" type="text" placeholder="Ciudad, País"></div><a id="detailEndMap" class="map-link" target="_blank" rel="noopener">Ver ubicación en Google Maps</a></div>
+        <div class="detail-card"><h2>Información detallada</h2><div class="detail-line"><span>Kilómetros</span><strong id="detailKm">—</strong></div><div class="detail-line detail-end-field"><span>Horas conducidas</span><strong id="detailDrive" data-editable>—</strong><div class="two-inputs detail-input"><select id="detailEditDriveH"></select><select id="detailEditDriveM"></select></div></div><div class="detail-line"><span>Duración de la jornada</span><strong id="detailDuration">—</strong></div><div class="detail-line"><span id="detailPauseLabel">Pausa realizada</span><strong id="detailPause">—</strong></div></div>
+        <label class="notes-label">📝 <span id="incidentsLabel">Incidencias / Notas del conductor</span><textarea id="journeyNote" rows="5" readonly placeholder="Escribe aquí cualquier incidencia u observación de la jornada…"></textarea></label>
+        <div class="form-actions"><button id="journeyDetailBackBottom" data-keep type="button" class="cancel-btn">Volver</button><button id="detailSaveBtn" data-keep class="save-btn" type="submit" hidden>Guardar cambios</button></div>
       </form>
     </section>
 
@@ -261,14 +261,20 @@
     <header class="page-head"><button class="back" data-back>←</button><h1>Cierre del mes</h1></header>
     <div class="stats-wrap">
       <div class="list-card">
-        <h2 id="payrollPeriodTitle">Periodo salarial</h2><p id="payrollPeriodRange"></p>
+        <h2 id="payrollPeriodTitle">Periodo salarial</h2><p id="payrollPeriodRange"></p><p id="payrollPendingNote" class="payroll-pending-note" hidden></p>
         <div class="payroll-summary" id="payrollSummary"></div>
+        <h3 id="payrollDailyTitle" class="payroll-daily-title">Salario acumulado por día</h3><div id="payrollDaily" class="payroll-daily"></div>
       </div>
       <div class="list-card">
-        <h2>Informe mensual</h2>
-        <button id="generatePayrollReportBtn" class="save-btn" type="button">Generar informe</button>
-        <label class="payroll-report-label">Informe mensual<textarea id="payrollReportText" rows="12" readonly></textarea></label>
-        <div class="form-actions"><button id="savePayrollReportBtn" type="button" class="save-btn">Guardar</button></div>
+        <h2>Añadir incentivo manualmente</h2>
+        <div class="payroll-entry-row"><select id="manualPayrollSelect"></select><label id="manualPayrollDateWrap" class="date-pick"><span id="manualPayrollDateText" class="date-pick-text">Elegir fecha</span><input id="manualPayrollDate" type="date" aria-label="Fecha del incentivo"></label><button id="addManualPayrollItem" type="button" class="period-change-btn">Añadir</button></div>
+        <div id="manualPayrollItems"></div>
+      </div>
+      <div class="list-card">
+        <h2>Informe Mensual</h2>
+        <button id="generatePayrollReportBtn" data-keep class="save-btn" type="button">Generar Informe</button>
+        <label class="payroll-report-label">Informe mensual<textarea id="payrollReportText" rows="12"></textarea></label>
+        <div class="form-actions"><button id="savePayrollReportBtn" type="button" class="save-btn">Guardar</button><button id="sendPayrollWhatsAppBtn" type="button" class="secondary-action" aria-label="Enviar informe por WhatsApp">🟢 WhatsApp</button></div>
       </div>
     </div>
   </section>
@@ -311,7 +317,9 @@
         <label>Dieta Nacional (€)<input id="rateNational" type="number" min="0" step="0.01" placeholder="Sin configurar" readonly></label>
         <label>Dieta Internacional (€)<input id="rateInternational" type="number" min="0" step="0.01" placeholder="Sin configurar" readonly></label>
         <label>Fin de semana (€)<input id="rateWeekend" type="number" min="0" step="0.01" placeholder="Sin configurar" readonly></label>
-        <div class="payroll-settings-actions"><button id="savePayrollSettings" type="button" class="save-btn">Guardar</button><button id="payrollSettingsBack" type="button" class="cancel-btn">Atrás</button></div>
+        <label>Nombre del destinatario de WhatsApp<input id="payrollWhatsAppName" type="text" placeholder="Nombre"></label>
+        <label>Número de WhatsApp<input id="payrollWhatsAppNumber" type="tel" inputmode="tel" placeholder="600 123 456 (España +34)"></label><small class="note">Si escribes solo 9 cifras se usará el prefijo de España (+34). Para otro país escribe + y el prefijo.</small>
+        <div class="payroll-settings-actions"><button id="savePayrollSettings" type="button" class="save-btn">Guardar</button><button id="payrollSettingsBack" data-keep type="button" class="cancel-btn">Atrás</button></div>
         <p class="note">Los importes se guardan por registro para conservar el histórico cuando cambies las tarifas.</p>
       </div>
     </section>

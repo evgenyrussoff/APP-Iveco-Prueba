@@ -2,7 +2,7 @@
 @keyframes scrIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes cardIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes homeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(24,168,102,.75)}70%{box-shadow:0 0 0 12px rgba(24,168,102,0)}100%{box-shadow:0 0 0 0 rgba(24,168,102,0)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(25,86,178,.75)}70%{box-shadow:0 0 0 12px rgba(25,86,178,0)}100%{box-shadow:0 0 0 0 rgba(25,86,178,0)}}
 @keyframes grow{from{height:0}to{height:var(--h)}}
 .screen.active:not(.home-screen){animation:scrIn .28s ease-out}
 .topbar{animation:scrIn .5s ease-out}
@@ -23,17 +23,17 @@
 .has-ring{position:relative;padding-right:92px!important}
 .ring{position:absolute;right:12px;top:50%;width:68px;height:68px;margin-top:-34px}
 .ring circle{fill:none;stroke-width:4.5;stroke-linecap:round;transform:rotate(-90deg);transform-origin:22px 22px}
-.rg-bg{stroke:rgba(120,140,130,.28)}
+.rg-bg{stroke:rgba(128,136,147,.28)}
 .rg-fg{transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1),stroke .4s}
-.rg-fg.ok{stroke:#12a05d}.rg-fg.warn{stroke:#e0a100}.rg-fg.bad{stroke:#d93a2f}
+.rg-fg.ok{stroke:#124ba0}.rg-fg.warn{stroke:#e0a100}.rg-fg.bad{stroke:#d93a2f}
 .ring text{font:800 9px system-ui,sans-serif;fill:currentColor}
 /* Gráfico de km por periodo */
 .km-chart{background:#fff;border-radius:18px;padding:14px 14px 10px;margin:12px 0;box-shadow:0 5px 18px rgba(0,0,0,.06)}
-.km-chart h3{margin:0 0 10px;font-size:15px;color:#0a7b47}
+.km-chart h3{margin:0 0 10px;font-size:15px;color:#0a377b}
 .bars{display:flex;align-items:flex-end;gap:8px;height:150px}
 .bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px;min-width:0}
-.bar span{font-size:10px;font-weight:800;color:#145c3d}.bar small{font-size:11px;color:#6b766f}
-.bar i{display:block;width:100%;max-width:34px;border-radius:8px 8px 3px 3px;background:linear-gradient(#18c27a,#0a7b47);height:var(--h);animation:grow .8s cubic-bezier(.2,.8,.2,1) var(--d) both}
+.bar span{font-size:10px;font-weight:800;color:#14305c}.bar small{font-size:11px;color:#6b766f}
+.bar i{display:block;width:100%;max-width:34px;border-radius:8px 8px 3px 3px;background:linear-gradient(#1960ce,#0a377b);height:var(--h);animation:grow .8s cubic-bezier(.2,.8,.2,1) var(--d) both}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 /* Indicador de disponibilidad de jornada en la tarjeta principal */
