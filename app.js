@@ -418,22 +418,39 @@ function sameWeeklyRest(a,b){const as=new Date(a.start),ae=new Date(a.end),bs=ne
 function removeDuplicateWeeklyRests(){const t=ensureTachMeta();const list=(t.weeklyRests||[]).slice().sort((a,b)=>new Date(a.start)-new Date(b.start));const keep=[];list.forEach(r=>{const i=keep.findIndex(k=>sameWeeklyRest(k,r));if(i<0){keep.push(r);return}if(keep[i].source==="auto"&&r.source!=="auto")keep[i]=r});if(keep.length!==list.length)t.weeklyRests=keep}
 // Huecos de al menos 24 h entre jornadas = descansos semanales detectados automáticamente.
 function currentJourneyGaps(){const out=[];const closed=state.journeys.filter(j=>j.status==="CLOSED"&&j.endDate&&j.startDate).slice().sort((a,b)=>new Date(a.startDate)-new Date(b.startDate));for(let i=0;i<closed.length-1;i++){const end=closed[i].endDate,start=closed[i+1].startDate;if((new Date(start)-new Date(end))>=1440*60000)out.push({start:end,end:start})}const open=state.journeys.find(j=>j.status==="OPEN");if(open){const prev=findPreviousClosedJourney(new Date(open.startDate));if(prev&&(new Date(open.startDate)-new Date(prev.endDate))>=1440*60000)out.push({start:prev.endDate,end:open.startDate})}return out}
+// Cada semana natural (lunes-domingo, según la semana en la que EMPIEZA el descanso) tiene un único descanso semanal: el más largo.
+// Si además hay otros descansos reducidos (24-45 h) en esa misma semana, son descansos adicionales: no son "el descanso semanal reducido"
+// de la semana y, por tanto, no generan compensación (Reglamento (CE) 561/2006, art. 8.6).
+function markExtraWeeklyRests(rests){
+  const byWeek=new Map();
+  rests.forEach(r=>{r.extra=false;const k=weekKey(new Date(r.start));if(!byWeek.has(k))byWeek.set(k,[]);byWeek.get(k).push(r)});
+  byWeek.forEach(list=>{
+    const main=list.slice().sort((a,b)=>b.minutes-a.minutes||new Date(a.start)-new Date(b.start))[0];
+    list.forEach(r=>{r.extra=r!==main&&r.minutes<2700});
+  });
+}
 function recomputeWeeklyCompensations(){
   const t=ensureTachMeta();
   removeDuplicateWeeklyRests();
   const rests=(t.weeklyRests||[]).slice().sort((a,b)=>new Date(a.end)-new Date(b.end)||new Date(a.start)-new Date(b.start));
-  const debts=[];
-  for(const r of rests){
+  rests.forEach(r=>{
     const calc=Math.round((new Date(r.end)-new Date(r.start))/60000);
-    const minutes=Number.isFinite(calc)&&calc>0?calc:(Number(r.minutes)||0);
-    r.minutes=minutes;
-    // Menos de 24 h no es un descanso semanal: no genera ni salda compensaciones.
-    if(minutes<1440){r.compGeneratedMin=0;r.compMin=0;continue;}
-    // Each reduced weekly rest creates a separate debt; normal rests contribute only excess above 45 h.
-    const generated=minutes<2700?Math.max(0,2700-minutes):0;
+    r.minutes=Number.isFinite(calc)&&calc>0?calc:(Number(r.minutes)||0);
+    r.reduced=r.minutes<2700;
+  });
+  // Menos de 24 h no es un descanso semanal: no genera ni salda compensaciones.
+  rests.filter(r=>r.minutes<1440).forEach(r=>{r.extra=false;r.compGeneratedMin=0;r.compMin=0});
+  const valid=rests.filter(r=>r.minutes>=1440);
+  markExtraWeeklyRests(valid);
+  const debts=[];
+  for(const r of valid){
+    const minutes=r.minutes;
+    // Cada descanso semanal reducido (no adicional) crea una deuda propia; los normales aportan solo el exceso sobre 45 h.
+    const generated=(!r.extra&&minutes<2700)?Math.max(0,2700-minutes):0;
     r.compGeneratedMin=generated;
     r.compMin=generated;
     if(generated>0){debts.push(r);continue;}
+    if(r.extra)continue;   // un descanso adicional de menos de 45 h no salda compensaciones
     let excess=Math.max(0,minutes-2700);
     for(let k=0;k<debts.length&&excess>0;){
       const owed=Number(debts[k].compMin)||0;
@@ -591,7 +608,7 @@ function renderWeekCalendar(ws){
   box.querySelectorAll("[data-calendar-day]").forEach(b=>b.addEventListener("click",()=>{const d=new Date(b.dataset.calendarDay);const j=completedJourneys().find(x=>{const q=calendarDateForJourney(x);return q>=d&&q<addDays(d,1)});if(j)openJourneyDetail(j.id,"calendar")}))
 }
 function tachRestTouchingDay(day){const next=addDays(day,1);return (state.tach.weeklyRests||[]).some(r=>new Date(r.start)<next&&new Date(r.end)>day)}
-function renderWeeklyRests(){const rows=(state.tach.weeklyRests||[]).slice().sort((a,b)=>new Date(b.start)-new Date(a.start));$("weeklyRestList").innerHTML=rows.map(r=>`<div class="rest-row"><strong>${formatDate(r.start)} → ${formatDate(r.end)}</strong><small>${r.reduced?I18N.t("reducedRest"):I18N.t("normalRest")} · ${minsToLong(r.minutes)}${r.outsideSpain?" · 🇪🇺 "+I18N.t("outsideSpain"):""}${r.compMin?` · ${minsToLong(r.compMin)} ${I18N.t("compHours")}`:""}${r.source==="auto"?" · ⚙️":""}</small></div>`).join("")||`<p>${I18N.t("noRest")}</p>`}
+function renderWeeklyRests(){const rows=(state.tach.weeklyRests||[]).slice().sort((a,b)=>new Date(b.start)-new Date(a.start));$("weeklyRestList").innerHTML=rows.map(r=>`<div class="rest-row"><strong>${formatDate(r.start)} → ${formatDate(r.end)}</strong><small>${r.extra?DT("Descanso adicional (sin compensación)","Descanso adicional (sem compensação)"):(r.reduced?I18N.t("reducedRest"):I18N.t("normalRest"))} · ${minsToLong(r.minutes)}${r.outsideSpain?" · 🇪🇺 "+I18N.t("outsideSpain"):""}${r.compMin?` · ${minsToLong(r.compMin)} ${I18N.t("compHours")}`:""}${r.source==="auto"?" · ⚙️":""}</small></div>`).join("")||`<p>${I18N.t("noRest")}</p>`}
 $("weeklyRestForm").addEventListener("submit",e=>{e.preventDefault();const start=$("restStart").value,end=$("restEnd").value;if(!start||!end||new Date(end)<=new Date(start)){toast(I18N.t("reviewEnd"));return}const minutes=Math.round((new Date(end)-new Date(start))/60000),outside=$("restOutside").checked;if(minutes<1440){toast(DT("El descanso semanal debe durar al menos 24 h.","O descanso semanal deve durar pelo menos 24 h."));return}const reduced=minutes<2700,comp=reduced?Math.max(0,2700-minutes):0;state.tach.weeklyRests=state.tach.weeklyRests||[];const dup=state.tach.weeklyRests.find(r=>sameWeeklyRest(r,{start,end}));let added=false;if(!dup||dup.source==="auto"){if(dup)state.tach.weeklyRests=state.tach.weeklyRests.filter(r=>r!==dup);state.tach.weeklyRests.push({id:uid("R"),start,end,minutes,reduced,outsideSpain:outside,compMin:comp,source:"manual"});added=true}state.tach.pendingCompMin=recomputeWeeklyCompensations();if(added)state.tach.consecutiveReducedWeekly=reduced?(state.tach.consecutiveReducedWeekly||0)+1:0;state.tach.reducedDailyUsed=0;state.tach.reducedDailyBaseAt=end;state.tach.lastWeeklyRestEnd=end;saveState();toast(I18N.t("restSaved"));$("weeklyRestForm").reset();renderTach()});
 
 function updateUI(){const open=state.journeys.find(j=>j.status==="OPEN"),lastClosed=visibleJourneys("history").filter(j=>j.status==="CLOSED").sort((a,b)=>new Date(b.endDate)-new Date(a.endDate))[0];$("truckPlate").textContent=state.truckPlate||"---";$("journeyStatus").textContent=open?I18N.t("open"):I18N.t("closed");$("journeyStatusDot").classList.toggle("open",!!open);$("startBtn").disabled=!!open;$("finishBtn").disabled=!open;if(open){$("journeyStatusText").textContent=`${I18N.t("openStart")} ${formatDate(open.startDate)} · ${open.startKm.toLocaleString(I18N.lang)} ${I18N.t("kmUnit")}`}else if(lastClosed){$("journeyStatusText").textContent=`${I18N.t("lastFinish")} ${formatDate(lastClosed.endDate)}`}else $("journeyStatusText").textContent=I18N.t("newJourney");$("syncStatus").textContent=I18N.t("deviceSaved");updateJourneyTimer();updateManualTachButton();updateDocumentsAlert()}

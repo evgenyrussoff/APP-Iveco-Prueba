@@ -1,0 +1,15 @@
+Iveco V2.7 — compensaciones pendientes: descansos semanales adicionales
+
+PROBLEMA
+Con la copia de seguridad del 21/12/2026 (72 jornadas, 18 descansos semanales), la V2.6 mostraba 37:28 h de compensación pendiente cuando el resultado correcto es 0. Causa: tres descansos de 24-45 h (11-12/11, 21-23/11 y 16-17/12) se trataban como "descanso semanal reducido" y generaban compensación (989 + 206 + 1259 min), aunque en esas semanas ya había un descanso semanal normal de más de 45 h. Esos descansos son descansos adicionales, no el descanso semanal reducido de la semana.
+
+CORRECCIÓN
+- Cada semana natural (lunes a domingo, según la semana en la que empieza el descanso) tiene un único descanso semanal: el más largo. Los demás descansos reducidos (24-45 h) de esa misma semana se marcan como "adicionales": no generan compensación ni saldan compensaciones.
+- Se mantiene el resto de reglas: un descanso semanal reducido genera 45 h menos lo descansado; se salda con el exceso sobre 45 h de un descanso semanal posterior (una deuda no se parte; un mismo descanso puede saldar varias); menos de 24 h no cuenta como descanso semanal.
+- La lista "Descansos semanales registrados" muestra "Descanso adicional (sin compensación)" en esos casos.
+
+VERIFICACIÓN
+- Con la copia de seguridad: los 18 descansos obtienen exactamente los mismos valores (adicional, compensación generada y pendiente) que guardó la app, y la compensación pendiente es 0.
+- Casos probados: reducido solo en su semana (genera deuda); reducido + normal en la misma semana (adicional); dos reducidos en la misma semana (el más largo cuenta, el otro es adicional); un adicional no salda deudas; un normal con exceso salda la deuda anterior; descansos de menos de 24 h.
+
+Versión 2.7, caché PWA iveco-v2.7-cache. Si la app ya tiene la actualización automática (V2.5 o posterior), se actualizará sola tras subir esta versión.
